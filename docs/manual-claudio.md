@@ -10,9 +10,9 @@ Para cualquier persona que llega desde las redes o el video de lanzamiento: fami
 La portada es la fachada de un almacén de barrio dibujada: toldo rayado, vidriera con las cajitas de las apps en los estantes, letras doradas pintadas en el vidrio y un cartel de ABIERTO que se hamaca detrás de la puerta. Al entrar es de noche y está a oscuras; cuando la persona entra con su cuenta de Google (la llave de luz de porcelana), las lamparitas titilan y se prende la tienda.
 
 Debajo están las góndolas de madera, con cada app como una cajita y una etiqueta de papel colgando:
-- **Apps** (para vos y tu familia): Vital, Tablón, DOMino Galería, Cinta Digital y Arriba.
-- **Herramientas** (útiles para el día a día): DOMino Ganancias, DOMino Ganancias por Servicio, DOMino Vector, DOMino Escáner (próximamente: fotos, archivos y DNI en un solo PDF), DOMino Ruta, Ensayo de Voces y Bicisendas Mendoza.
-- **Centros de gestión** (a medida de tu negocio): DOMino Profesional, DOMino Veterinaria, DOMino Bienestar, DOMino Inmobiliaria y Hub Comercial. No se descargan: tienen «Ver la demo» y «Consultar por WhatsApp».
+- **Apps** (para vos y tu familia): Vital, Tablón, DOMino Galería (gratis), Cinta Digital, Arriba, y próximamente DOMino Planos 3D y DOM Calendario.
+- **Herramientas** (útiles para el día a día): DOMino Ganancias, DOMino Ganancias por Servicio, DOMino Vector, DOMino Escáner (fotos, archivos y DNI frente y dorso en un solo PDF, en thedomstudioweb.github.io/escaner), DOMino Ruta, Ensayo de Voces y Bicisendas Mendoza.
+- **Centros de gestión** (a medida de tu negocio): DOMino Profesional, DOMino Veterinaria, DOMino Bienestar, DOMino Inmobiliaria, Hub Comercial (demo neutra: usuario «Andrea Gerencia», clave «demo»), DOMino Redes, Simulador de Inversión (para empresas de crédito y financiación) y, próximamente, Claudio. No se descargan: tienen «Ver la demo» (cuando hay) y «Consultar por WhatsApp». Precios y formas de pago de cada uno se definen más adelante.
 - **Etiquetas**: GRATIS; GRATIS·PRO (gratis con funciones pagas, como Tablón); 30 DÍAS (paga, con 30 días de prueba sin cargo); A MEDIDA (centros de gestión); PRONTO.
 - **Ensayo de Voces, cómo funciona hoy**: solo Android y en teléfonos potentes; separa dentro del teléfono en unos minutos por canción (voz femenina y masculina puede pasar la media hora), en segundo plano; la primera vez baja el motor, conviene Wi-Fi.
 - **Ficha de cada app**: precio, aviso de prueba, botón «Abrir e instalar» (web) o «Descargar para Android» (APK), Compartir, capturas, video, descripción, qué incluye y opiniones.

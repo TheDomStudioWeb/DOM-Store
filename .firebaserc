@@ -1,0 +1,4 @@
+{
+  "projects": { "default": "dom-store-45b4d" },
+  "targets": { "dom-store-45b4d": { "hosting": { "tienda": ["domstore"] } } }
+}

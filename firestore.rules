@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function logueado() { return request.auth != null; }
+    function admin() {
+      return logueado() && request.auth.token.email_verified == true
+        && request.auth.token.email in ['thedomstudioweb@gmail.com', 'solocorel5@gmail.com'];
+    }
+
+    // Catálogo: lo ve cualquiera, lo edita solo el dueño.
+    match /apps/{app} {
+      allow read: if true;
+      allow write: if admin();
+
+      // Opiniones: una por persona y por app (el documento lleva su uid).
+      match /opiniones/{uid} {
+        allow read: if true;
+        allow create, update: if logueado() && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['puntos', 'texto', 'nombre', 'ts'])
+          && request.resource.data.puntos is int
+          && request.resource.data.puntos >= 1 && request.resource.data.puntos <= 5
+          && request.resource.data.texto is string && request.resource.data.texto.size() <= 500
+          && request.resource.data.nombre is string && request.resource.data.nombre.size() <= 60
+          && request.resource.data.ts == request.time;
+        allow delete: if admin() || (logueado() && request.auth.uid == uid);
+      }
+    }
+
+    // Contador de los primeros 50: se lee público y solo sube de a 1 junto con un registro nuevo.
+    match /meta/registros {
+      allow read: if true;
+      allow write: if admin() || (logueado()
+        && request.resource.data.keys().hasOnly(['total'])
+        && request.resource.data.total == (resource == null ? 0 : resource.data.total) + 1
+        && request.resource.data.total <= 50
+        && !exists(/databases/$(database)/documents/registros/$(request.auth.uid))
+        && existsAfter(/databases/$(database)/documents/registros/$(request.auth.uid)));
+    }
+
+    // Registro de cada persona: lo ve ella y el dueño. El número tiene que coincidir con el contador.
+    match /registros/{uid} {
+      allow read: if admin() || (logueado() && request.auth.uid == uid);
+      allow create: if logueado() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['numero', 'nombre', 'whatsapp', 'email', 'ts'])
+        && request.resource.data.numero == getAfter(/databases/$(database)/documents/meta/registros).data.total
+        && request.resource.data.numero <= 50
+        && request.resource.data.nombre is string && request.resource.data.nombre.size() <= 80
+        && request.resource.data.whatsapp is string && request.resource.data.whatsapp.size() <= 20
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.ts == request.time;
+      allow update, delete: if admin();
+    }
+  }
+}

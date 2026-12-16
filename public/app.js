@@ -1,13 +1,13 @@
 import {firebaseConfig, ADMINS, CUPO_REGISTRO} from './config.js';
+import {vidriera} from './vidriera.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const main = $('#main');
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const GONDOLAS = [
-  {k: 'casa', t: 'Para tu casa', s: 'familia, salud y fútbol'},
+  {k: 'apps', t: 'Apps', s: 'para vos y tu familia'},
   {k: 'herramientas', t: 'Herramientas', s: 'útiles para el día a día'},
-  {k: 'negocio', t: 'Para tu negocio', s: 'gestión y ventas'},
-  {k: 'pronto', t: 'Llegan pronto', s: 'en preparación'},
+  {k: 'centros', t: 'Centros de gestión', s: 'a medida de tu negocio'},
 ];
 const S = {apps: [], fb: null, user: null, cupo: null, admin: false};
 let avisoT;
@@ -42,32 +42,54 @@ async function leerCupo() {
 const etiqueta = (a) => a.modelo === 'gratis' ? '<span class="etiq">GRATIS</span>'
   : a.modelo === 'mixto' ? '<span class="etiq">GRATIS·PRO</span>'
   : a.modelo === 'pronto' ? '<span class="etiq gris">PRONTO</span>'
+  : a.modelo === 'centro' ? '<span class="etiq">A MEDIDA</span>'
   : `<span class="etiq oro">${a.prueba || 30} DÍAS</span>`;
 const icono = (a, cls = 'ic') => a.icono
-  ? `<span class="${cls}" style="background:${esc(a.color)}"><img src="${esc(a.icono)}" alt="" style="width:70%;height:70%;object-fit:contain"></span>`
-  : `<span class="${cls}" style="background:${esc(a.color || '#16181C')}" aria-hidden="true">${esc(a.emoji || '📦')}</span>`;
+  ? `<span class="${cls}"><img src="${esc(a.icono)}" alt="" loading="lazy"></span>`
+  : `<span class="${cls}" style="background:${esc(a.color || '#16181C')}" aria-hidden="true"><span class="mono">${esc(a.monograma || (a.nombre || '?')[0])}</span></span>`;
 const estrellas = (p) => { const r = Math.round(p); return `<span class="estrellas" aria-label="${p.toFixed(1)} de 5">${'★'.repeat(r)}<span style="color:#555">${'★'.repeat(5 - r)}</span></span>`; };
 const firma = () => `<div class="firma">Hecho en Mendoza<br>Desarrollado por <a href="https://thedomstudioweb.github.io/" target="_blank" rel="noopener">The DOM Studio Web</a> · <a href="https://wa.me/542613431216" target="_blank" rel="noopener">WhatsApp 261-3431216</a> · <a href="mailto:thedomstudioweb@gmail.com">thedomstudioweb@gmail.com</a></div>`;
 const quedan = () => S.cupo == null ? null : Math.max(0, CUPO_REGISTRO - S.cupo);
 
 /* ---------- pantallas ---------- */
+function luces(on, animar = true) {
+  document.body.classList.toggle('luces', on);
+  if (!animar) document.querySelectorAll('.fachada .adentro,.fachada .luz').forEach((e) => e.style.animation = 'none');
+}
+function tecla() {
+  const on = document.body.classList.contains('luces');
+  const t = $('.tecla'); if (!t) return;
+  t.querySelector('b').textContent = on ? (S.user ? `¡Pasá, ${(S.user.displayName || '').split(' ')[0] || 'adelante'}!` : 'Luces prendidas') : 'Prendé las luces';
+  t.querySelector('span').textContent = on ? 'El almacén está abierto para vos.' : (S.fb ? 'Entrá con tu cuenta de Google y se prende la tienda.' : 'Tocá la llave para prender la tienda.');
+  t.querySelector('.llave').setAttribute('aria-pressed', on);
+}
 function inicio() {
   const q = quedan();
-  const pizarra = q === 0 ? '' : `<div class="pizarra entra"><div class="n">${q ?? CUPO_REGISTRO}</div><div><b>${q == null ? 'Los primeros 50' : 'Lugares para los primeros 50'}</b><span>Registrate y tenés las apps pagas 3 meses gratis.</span></div><a class="btn chico" href="#/cuenta">Anotarme</a></div>`;
+  const pizarra = q === 0 ? '' : `<div class="pizarra"><div class="n">${q ?? CUPO_REGISTRO}</div><div><b>${q == null ? 'Los primeros 50' : 'Lugares para los primeros 50'}</b><span>Registrate y tenés las apps pagas 3 meses gratis.</span></div><a class="btn chico" href="#/cuenta">Anotarme</a></div>`;
   const gond = GONDOLAS.map((g) => {
-    const apps = S.apps.filter((a) => (a.gondola || 'casa') === g.k);
+    const apps = S.apps.filter((a) => (a.gondola || 'apps') === g.k);
     if (!apps.length) return '';
-    return `<section class="gondola entra" aria-labelledby="g-${g.k}"><h2 id="g-${g.k}">${g.t} <small>${g.s}</small></h2><div class="estante">${apps.map((a) =>
+    return `<section class="gondola" aria-labelledby="g-${g.k}"><h2 id="g-${g.k}">${g.t} <small>${g.s}</small></h2><div class="estante">${apps.map((a) =>
       `<a class="prod${a.modelo === 'pronto' ? ' pronto' : ''}" href="#/app/${esc(a.id)}">${icono(a)}${etiqueta(a)}<b>${esc(a.nombre)}</b></a>`).join('')}</div></section>`;
   }).join('');
-  main.innerHTML = `<div class="cartel entra"><small>ALMACÉN DE APPS</small><h1>DOM Store</h1><p>Apps hechas en Mendoza. Las gratis, gratis; las pagas, con 30 días de prueba.</p></div>${pizarra}${gond}${firma()}`;
+  main.innerHTML = `<h1 class="vh">DOM Store, almacén de apps hechas en Mendoza</h1><div class="escena">${vidriera(S.apps)}</div>
+    <div class="tecla"><button class="llave" aria-label="Prender las luces" aria-pressed="false"><i></i></button><div><b></b><span></span></div></div>
+    ${pizarra}${gond}${firma()}`;
+  tecla();
+  $('.llave').onclick = () => {
+    if (S.user) return;
+    if (S.fb) return entrar();
+    const on = !document.body.classList.contains('luces');
+    try { localStorage.setItem('luces', on ? '1' : ''); } catch {}
+    luces(on); tecla();
+  };
 }
 function buscar() {
   main.innerHTML = `<form class="busca entra" role="search" onsubmit="return false"><label class="vh" for="q">Buscar apps</label><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><input id="q" type="search" placeholder="¿Qué estás buscando?" autocomplete="off"></form><div id="res"></div>`;
   const pinta = () => {
     const t = $('#q').value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
     const r = S.apps.filter((a) => !t || [a.nombre, a.bajada, a.descripcion].join(' ').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').includes(t));
-    $('#res').innerHTML = r.length ? r.map((a) => `<a class="fila" href="#/app/${esc(a.id)}">${icono(a)}<div><b>${esc(a.nombre)}</b><span>${esc(a.bajada)}</span></div><i>${a.modelo === 'gratis' ? 'GRATIS' : a.modelo === 'mixto' ? 'GRATIS + PRO' : a.modelo === 'pronto' ? 'PRONTO' : (a.prueba || 30) + ' DÍAS'}</i></a>`).join('') : '<p class="vacio">No encontramos esa app. Escribinos y te contamos si la podemos hacer.</p>';
+    $('#res').innerHTML = r.length ? r.map((a) => `<a class="fila" href="#/app/${esc(a.id)}">${icono(a)}<div><b>${esc(a.nombre)}</b><span>${esc(a.bajada)}</span></div><i>${a.modelo === 'gratis' ? 'GRATIS' : a.modelo === 'mixto' ? 'GRATIS + PRO' : a.modelo === 'pronto' ? 'PRONTO' : a.modelo === 'centro' ? 'A MEDIDA' : (a.prueba || 30) + ' DÍAS'}</i></a>`).join('') : '<p class="vacio">No encontramos esa app. Escribinos y te contamos si la podemos hacer.</p>';
   };
   $('#q').addEventListener('input', pinta); pinta(); $('#q').focus();
 }
@@ -86,12 +108,15 @@ async function ficha(id) {
   const pronto = a.modelo === 'pronto';
   const accion = a.tipo === 'apk' ? 'Descargar para Android' : 'Abrir e instalar';
   const prueba = a.modelo === 'pago' ? `<div class="prueba"><b>${a.prueba || 30} días de prueba sin cargo.</b> Después, si te sirve, seguís con el abono.</div>`
-    : a.modelo === 'mixto' ? '<div class="prueba"><b>Gratis para usar.</b> Las funciones Pro se pagan aparte.</div>' : '';
+    : a.modelo === 'mixto' ? '<div class="prueba"><b>Gratis para usar.</b> Las funciones Pro se pagan aparte.</div>'
+    : a.modelo === 'centro' ? '<div class="prueba"><b>Se arma a medida de tu negocio.</b> Mirá la demo y escribinos para contarte cómo quedaría con tus datos.</div>' : '';
+  const wsp = `https://wa.me/542613431216?text=${encodeURIComponent(`Hola Daniel, vi ${a.nombre} en DOM Store y quiero consultar.`)}`;
   const fotos = (a.fotos || []).length ? a.fotos.map((f, i) => `<img src="${esc(f)}" alt="Pantalla ${i + 1} de ${esc(a.nombre)}" loading="lazy">`).join('') : '<div class="hueco">Las capturas de pantalla llegan pronto</div>';
   main.innerHTML = `<a class="volver" href="#/">← Volver a las góndolas</a>
   <div class="cabeza entra">${icono(a)}<div><h1>${esc(a.nombre)}</h1><p>${esc(a.bajada)}</p><div class="prom" id="prom"></div></div></div>
   <div class="precio entra"><div class="p">${esc(a.precio)}</div>${prueba}
-    <div class="acciones">${pronto ? '<button class="btn" disabled>Disponible pronto</button>' : `<a class="btn" id="ir" href="${esc(a.url)}" target="_blank" rel="noopener">${accion}</a>`}<button class="btn sec" id="comp">Compartir</button></div>
+    <div class="acciones">${a.modelo === 'centro' ? `${a.url ? `<a class="btn" id="ir" href="${esc(a.url)}" target="_blank" rel="noopener">Ver la demo</a>` : ''}<a class="btn${a.url ? ' sec' : ''}" href="${wsp}" target="_blank" rel="noopener">Consultar por WhatsApp</a>`
+      : pronto ? '<button class="btn" disabled>Disponible pronto</button>' : `<a class="btn" id="ir" href="${esc(a.url)}" target="_blank" rel="noopener">${accion}</a>`}<button class="btn sec" id="comp">Compartir</button></div>
     ${a.aviso ? `<div class="aviso-ficha">${esc(a.aviso)}</div>` : ''}</div>
   <h2 class="sec-t">Cómo se ve</h2><div class="fotos">${fotos}</div>
   ${a.video ? `<video src="${esc(a.video)}" controls playsinline preload="metadata" style="margin-top:12px"></video>` : ''}
@@ -115,7 +140,7 @@ async function opiniones(a) {
   $('#prom').innerHTML = ops.length ? `${estrellas(prom)} ${prom.toFixed(1)} · ${ops.length} ${ops.length === 1 ? 'opinión' : 'opiniones'}` : 'Todavía sin opiniones';
   const mia = S.user && ops.find((o) => o.uid === S.user.uid);
   let form;
-  if (a.modelo === 'pronto') form = '';
+  if (a.modelo === 'pronto' || a.modelo === 'centro') form = '';
   else if (!S.user) form = `<div class="caja"><p>¿La usaste? Entrá con tu cuenta de Google para calificarla.</p><button class="btn" id="login" style="margin-top:12px">Entrar con Google</button></div>`;
   else form = `<div class="caja"><h2>${mia ? 'Tu opinión' : 'Calificá esta app'}</h2>
     <div class="califica" role="radiogroup" aria-label="Puntaje">${[1, 2, 3, 4, 5].map((n) => `<button type="button" role="radio" aria-label="${n} de 5" data-n="${n}">★</button>`).join('')}</div>
@@ -198,7 +223,7 @@ async function panel() {
     ${a.id ? '' : '<label>Identificador (sin espacios, ej. mi-app)</label><input class="campo" name="id" required pattern="[a-z0-9-]+">'}
     ${CAMPOS.map(([k, t]) => `<label>${t}</label><input class="campo" name="${k}" value="${esc(a[k] ?? '')}">`).join('')}
     <div class="grid2"><div><label>Góndola</label>${sel('', a.gondola, GONDOLAS.map((g) => [g.k, g.t])).replace('<select id=""', '<select name="gondola"')}</div>
-    <div><label>Modelo</label>${sel('', a.modelo, [['gratis', 'Gratis'], ['pago', 'Paga con prueba'], ['mixto', 'Gratis + Pro'], ['pronto', 'Próximamente']]).replace('<select id=""', '<select name="modelo"')}</div>
+    <div><label>Modelo</label>${sel('', a.modelo, [['gratis', 'Gratis'], ['pago', 'Paga con prueba'], ['mixto', 'Gratis + Pro'], ['centro', 'Centro a medida'], ['pronto', 'Próximamente']]).replace('<select id=""', '<select name="modelo"')}</div>
     <div><label>Tipo</label>${sel('', a.tipo, [['web', 'Web / PWA'], ['apk', 'APK Android']]).replace('<select id=""', '<select name="tipo"')}</div>
     <div><label>Visible</label>${sel('', String(a.visible !== false), [['true', 'Sí'], ['false', 'No']]).replace('<select id=""', '<select name="visible"')}</div></div>
     <label>Descripción</label><textarea name="descripcion">${esc(a.descripcion || '')}</textarea>
@@ -249,8 +274,11 @@ window.addEventListener('hashchange', ruta);
   await cargarApps();
   await leerCupo();
   ruta();
+  if (!S.fb) { try { luces(!!localStorage.getItem('luces'), false); tecla(); } catch {} }
   if (S.fb) S.fb.A.onAuthStateChanged(S.fb.auth, (u) => {
+    const antes = !!S.user;
     S.user = u; S.admin = !!(u && u.emailVerified && ADMINS.includes(u.email));
+    luces(!!u, !antes); tecla();
     const p = location.hash.replace(/^#\/?/, '').split('/')[0];
     if (['cuenta', 'panel', 'app'].includes(p)) ruta();
   });

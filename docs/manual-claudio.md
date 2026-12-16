@@ -7,12 +7,14 @@ DOM Store es la tienda de apps de The DOM Studio Web, en https://domstore.web.ap
 Para cualquier persona que llega desde las redes o el video de lanzamiento: familias, gente que busca herramientas útiles y dueños de negocios de Mendoza.
 
 ## Cómo está organizada
-La tienda tiene estética de almacén de barrio: toldo rayado dorado y negro, cartel «Almacén de apps» y un letrero «ABIERTO» colgando.
-- **Góndolas** (inicio): las apps están en estantes por tema, con una etiqueta colgante de precio.
-  - *Para tu casa*: Vital, Tablón, Arriba.
-  - *Herramientas*: DOMino Galería, Cinta Digital, DOMino Vector.
-  - *Llegan pronto*: DOMino Bienestar, Profesional, Veterinaria e Inmobiliaria (se ven pero todavía no se bajan).
-- **Etiquetas**: GRATIS; GRATIS·PRO (gratis con funciones pagas, como Tablón); 30 DÍAS (paga, con 30 días de prueba sin cargo); PRONTO.
+La portada es la fachada de un almacén de barrio dibujada: toldo rayado, vidriera con las cajitas de las apps en los estantes, letras doradas pintadas en el vidrio y un cartel de ABIERTO que se hamaca detrás de la puerta. Al entrar es de noche y está a oscuras; cuando la persona entra con su cuenta de Google (la llave de luz de porcelana), las lamparitas titilan y se prende la tienda.
+
+Debajo están las góndolas de madera, con cada app como una cajita y una etiqueta de papel colgando:
+- **Apps** (para vos y tu familia): Vital, Tablón, DOMino Galería, Cinta Digital y Arriba.
+- **Herramientas** (útiles para el día a día): DOMino Ganancias, DOMino Ganancias por Servicio, DOMino Vector, DOMino Escáner (próximamente: fotos, archivos y DNI en un solo PDF), DOMino Ruta, Ensayo de Voces y Bicisendas Mendoza.
+- **Centros de gestión** (a medida de tu negocio): DOMino Profesional, DOMino Veterinaria, DOMino Bienestar, DOMino Inmobiliaria y Hub Comercial. No se descargan: tienen «Ver la demo» y «Consultar por WhatsApp».
+- **Etiquetas**: GRATIS; GRATIS·PRO (gratis con funciones pagas, como Tablón); 30 DÍAS (paga, con 30 días de prueba sin cargo); A MEDIDA (centros de gestión); PRONTO.
+- **Ensayo de Voces, cómo funciona hoy**: solo Android y en teléfonos potentes; separa dentro del teléfono en unos minutos por canción (voz femenina y masculina puede pasar la media hora), en segundo plano; la primera vez baja el motor, conviene Wi-Fi.
 - **Ficha de cada app**: precio, aviso de prueba, botón «Abrir e instalar» (web) o «Descargar para Android» (APK), Compartir, capturas, video, descripción, qué incluye y opiniones.
 - **Buscar**: busca por nombre o por lo que hace, sin importar tildes.
 - **Mi bolsa**: las apps que la persona abrió o bajó desde ese teléfono.
@@ -38,4 +40,4 @@ Las fotos y videos se cargan como ruta (por ejemplo `/img/vital-1.webp`, subida 
 - **¿Cómo se cobra?** Todavía no se cobra desde la tienda: la etapa de cobros (Mercado Pago, bloqueo automático al terminar la prueba) viene después.
 - **¿Dónde está el código?** Repo TheDomStudioWeb/DOM-Store; se publica solo al guardar cambios en `main`.
 
-**Dirección de arte usada:** concepto «almacén de barrio» (toldo, cartel, góndolas de madera y etiquetas colgantes) en noir y dorado; estructura de góndolas por tema; gesto: el toldo que se despliega al abrir y el letrero ABIERTO que se hamaca.
+**Dirección de arte usada:** concepto «almacén de barrio de noche», dibujado con trazo a mano (texturas de revoque y madera, letras doradas pintadas en el vidrio, etiquetas de papel); estructura: fachada + góndolas por tema; gesto: se prenden las luces al entrar con la cuenta. Íconos de herramientas en línea dorada sobre negro; los centros de gestión, como fichas de dominó con su símbolo.

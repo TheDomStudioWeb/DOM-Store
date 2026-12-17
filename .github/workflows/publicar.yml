@@ -27,6 +27,11 @@ jobs:
         env:
           GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/sa.json
         run: npx -y firebase-tools@13 deploy --only hosting:tienda --project dom-store-45b4d --non-interactive
+      - name: Publicar las reglas de Firestore
+        continue-on-error: true
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/sa.json
+        run: npx -y firebase-tools@13 deploy --only firestore:rules --project dom-store-45b4d --non-interactive
       - name: Borrar la clave
         if: always()
         run: rm -f "$RUNNER_TEMP/sa.json"

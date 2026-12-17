@@ -9,5 +9,5 @@ export const firebaseConfig = {
   appId: "1:622203184864:web:afb01d085d25b6a6e49285"
 };
 // Cuentas que pueden entrar al panel (tienen que coincidir con firestore.rules).
-export const ADMINS = ["thedomstudioweb@gmail.com", "solocorel5@gmail.com"];
+export const ADMINS = ["solocorel5@gmail.com"];
 export const CUPO_REGISTRO = 50;

@@ -27,7 +27,7 @@ Quien se anota recibe un número (del 1 al 50) y las apps pagas le quedan 3 mese
 Cada persona califica de 1 a 5 estrellas y puede dejar un comentario corto. Una opinión por persona y por app (si vuelve a calificar, se actualiza). No se cargan opiniones inventadas.
 
 ## Panel del dueño («Trastienda»)
-Solo entra Daniel (cuentas thedomstudioweb@gmail.com y solocorel5@gmail.com). Permite:
+Solo entra Daniel con su cuenta solocorel5@gmail.com (la misma de Firebase y GitHub); la cuenta de The DOM entra como un cliente más. Permite:
 - Pasar el catálogo inicial a la nube (una vez).
 - Editar cada app: nombre, bajada, emoji o ícono, color, dirección, precio, días de prueba, orden, góndola, modelo (gratis, paga, gratis+Pro, próximamente), tipo (web o APK), visible, descripción, qué incluye, fotos y video.
 - Sumar apps nuevas con «App nueva».

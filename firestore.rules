@@ -4,7 +4,7 @@ service cloud.firestore {
     function logueado() { return request.auth != null; }
     function admin() {
       return logueado() && request.auth.token.email_verified == true
-        && request.auth.token.email in ['thedomstudioweb@gmail.com', 'solocorel5@gmail.com'];
+        && request.auth.token.email in ['solocorel5@gmail.com'];
     }
 
     // Catálogo: lo ve cualquiera, lo edita solo el dueño.

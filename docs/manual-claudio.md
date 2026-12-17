@@ -7,18 +7,18 @@ DOM Store es la tienda de apps de The DOM Studio Web, en https://domstore.web.ap
 Para cualquier persona que llega desde las redes o el video de lanzamiento: familias, gente que busca herramientas útiles y dueños de negocios de Mendoza.
 
 ## Cómo está organizada
-La portada es la fachada de un almacén de barrio dibujada: toldo rayado, vidriera con las cajitas de las apps en los estantes, letras doradas pintadas en el vidrio y un cartel de ABIERTO que se hamaca detrás de la puerta. Al entrar es de noche y está a oscuras; cuando la persona entra con su cuenta de Google (la llave de luz de porcelana), las lamparitas titilan y se prende la tienda.
+El diseño combina una revista de apps con fichas de dominó y detalles de almacén de barrio: arriba de todo el borde de un toldo dorado y negro, y un cartel de ABIERTO que se hamaca.
+- **Hoy** (inicio): la fecha, «Hoy» y una tarjeta grande con **la app del día** (etiqueta, título y texto que Daniel elige desde el Panel). Una lamparita cuelga sobre la tarjeta: cuando la persona entra con su cuenta de Google, la luz titila y se prende («Prendé la luz»). Al lado (o debajo, en el celular) van las **fichas de la semana** y la colección **Herramientas gratis para tu negocio**. Después, la pizarra de los primeros 50 y **Todas las fichas**, con una fila de fichas que caen en cadena y filtros: Todas, Apps, Herramientas y Centros de gestión.
+- **Cada app es una ficha de dominó** color marfil: el ícono en una mitad y el nombre con el precio en la otra, unidas por un punto dorado.
+- **Ficha de cada app**: la lámpara alumbra una ficha grande con el ícono y el nombre; debajo, la calificación con fichas de dominó (de 1 a 5, en lugar de estrellas), precio, botón para abrir o descargar (pide entrar con Google), capturas, descripción, qué incluye y opiniones.
+- **Menú**: en el celular, abajo (Hoy, Fichas, Buscar, Mi bolsa, Cuenta). En la PC, arriba al lado del nombre de la tienda.
+- **Apps**: Vital, Tablón, DOMino Galería (gratis), Cinta Digital, Arriba; próximamente DOMino Planos 3D y DOM Calendario.
+- **Herramientas**: DOMino Ganancias, DOMino Ganancias por Servicio, DOMino Vector, DOMino Escáner, DOMino Ruta, Ensayo de Voces (solo Android, separa dentro del teléfono en unos minutos por canción) y Bicisendas Mendoza.
+- **Centros de gestión**: DOMino Profesional, Veterinaria, Bienestar, Inmobiliaria, Hub Comercial (demo neutra: usuario «Andrea Gerencia», clave «demo»), DOMino Redes, Simulador de Inversión y, próximamente, Claudio. Tienen «Ver la demo» y «Consultar por WhatsApp».
+- **Buscar** y **Mi bolsa** muestran los resultados también como fichas.
 
-Debajo están las góndolas de madera, con cada app como una cajita y una etiqueta de papel colgando:
-- **Apps** (para vos y tu familia): Vital, Tablón, DOMino Galería (gratis), Cinta Digital, Arriba, y próximamente DOMino Planos 3D y DOM Calendario.
-- **Herramientas** (útiles para el día a día): DOMino Ganancias, DOMino Ganancias por Servicio, DOMino Vector, DOMino Escáner (fotos, archivos y DNI frente y dorso en un solo PDF, en thedomstudioweb.github.io/escaner), DOMino Ruta, Ensayo de Voces y Bicisendas Mendoza.
-- **Centros de gestión** (a medida de tu negocio): DOMino Profesional, DOMino Veterinaria, DOMino Bienestar, DOMino Inmobiliaria, Hub Comercial (demo neutra: usuario «Andrea Gerencia», clave «demo»), DOMino Redes, Simulador de Inversión (para empresas de crédito y financiación) y, próximamente, Claudio. No se descargan: tienen «Ver la demo» (cuando hay) y «Consultar por WhatsApp». Precios y formas de pago de cada uno se definen más adelante.
-- **Etiquetas**: GRATIS; GRATIS·PRO (gratis con funciones pagas, como Tablón); 30 DÍAS (paga, con 30 días de prueba sin cargo); A MEDIDA (centros de gestión); PRONTO.
-- **Ensayo de Voces, cómo funciona hoy**: solo Android y en teléfonos potentes; separa dentro del teléfono en unos minutos por canción (voz femenina y masculina puede pasar la media hora), en segundo plano; la primera vez baja el motor, conviene Wi-Fi.
-- **Ficha de cada app**: precio, aviso de prueba, botón «Abrir e instalar» (web) o «Descargar para Android» (APK), Compartir, capturas, video, descripción, qué incluye y opiniones.
-- **Buscar**: busca por nombre o por lo que hace, sin importar tildes.
-- **Mi bolsa**: las apps que la persona abrió o bajó desde ese teléfono.
-- **Cuenta**: entrar con Google, anotarse entre los primeros 50 (nombre y WhatsApp) y, para Daniel, el Panel.
+## Cómo cambiar la app del día y las de la semana
+En el Panel, en cada app: «App del día: Sí» (queda una sola; las demás se apagan solas) con su etiqueta, título y texto; «Ficha de la semana: Sí» con su etiqueta y título. Si la app tiene fotos cargadas, la primera aparece como pantalla en la tarjeta del día; si no, se ve el ícono grande.
 
 ## Entrar para descargar
 Cualquiera puede mirar la tienda y las fichas, pero para abrir, descargar o ver la demo de una app hay que entrar con la cuenta de Google. Así Daniel sabe quién se lleva cada app.
@@ -46,4 +46,4 @@ Las fotos y videos se cargan como ruta (por ejemplo `/img/vital-1.webp`, subida 
 - **¿Cómo se cobra?** Todavía no se cobra desde la tienda: la etapa de cobros (Mercado Pago, bloqueo automático al terminar la prueba) viene después.
 - **¿Dónde está el código?** Repo TheDomStudioWeb/DOM-Store; se publica solo al guardar cambios en `main`.
 
-**Dirección de arte usada:** concepto «almacén de barrio de noche», dibujado con trazo a mano (texturas de revoque y madera, letras doradas pintadas en el vidrio, etiquetas de papel); estructura: fachada + góndolas por tema; gesto: se prenden las luces al entrar con la cuenta. Íconos de herramientas en línea dorada sobre negro; los centros de gestión, como fichas de dominó con su símbolo.
+**Dirección de arte usada:** concepto «revista de apps + fichas de dominó + almacén vivo» (opción D elegida el 16/12/2026); estructura: Hoy con app del día y colecciones, luego todas las fichas con filtros; gesto: la lámpara que se prende al entrar con la cuenta y las fichas que caen en cadena. Íconos en línea dorada sobre negro; centros de gestión como fichas con su símbolo.

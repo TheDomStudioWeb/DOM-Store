@@ -21,7 +21,11 @@
   ],
   "fotos": [],
   "video": "",
-  "icono": "/img/apps/vital.svg"
+  "icono": "/img/apps/vital.svg",
+  "hoy": true,
+  "hoyEtiqueta": "La app del día",
+  "hoyTitulo": "Moverse en familia, sin excusas",
+  "hoyTexto": "Cada uno con su plan, todos en el mismo desafío. Los datos de salud quedan privados."
  },
  {
   "id": "tablon",
@@ -45,7 +49,10 @@
   ],
   "fotos": [],
   "video": "",
-  "icono": "/img/apps/tablon.svg"
+  "icono": "/img/apps/tablon.svg",
+  "semana": true,
+  "semanaEtiqueta": "Fútbol argentino 2027",
+  "semanaTitulo": "Armá tu 11 en Tablón"
  },
  {
   "id": "galeria",

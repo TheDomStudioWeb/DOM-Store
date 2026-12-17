@@ -33,7 +33,7 @@ async function cargarApps() {
   try { base = await (await fetch('/apps.json', {cache: 'no-cache'})).json(); } catch {}
   // La nube manda; lo que falte (campos o apps nuevas) sale del archivo apps.json.
   const porId = Object.fromEntries(base.map((a) => [a.id, a]));
-  lista = lista.length ? [...lista.map((a) => ({...(porId[a.id] || {}), ...a})), ...base.filter((b) => !lista.some((a) => a.id === b.id))] : base;
+  lista = lista.length ? [...lista.map((a) => a.editado ? {...(porId[a.id] || {}), ...a} : {...a, ...(porId[a.id] || {})}), ...base.filter((b) => !lista.some((a) => a.id === b.id))] : base;
   S.apps = lista.filter((a) => a.visible !== false).sort((a, b) => (a.orden ?? 99) - (b.orden ?? 99));
 }
 async function leerCupo() {
@@ -284,7 +284,7 @@ async function panel() {
     for (const [k, v] of fd) d[k] = v.trim();
     const id = f.dataset.id || d.id; delete d.id;
     if (!id) return aviso('Falta el identificador');
-    d.prueba = +d.prueba || 0; d.orden = +d.orden || 99; d.visible = d.visible === 'true'; d.hoy = d.hoy === 'true'; d.semana = d.semana === 'true';
+    d.prueba = +d.prueba || 0; d.orden = +d.orden || 99; d.editado = true; d.visible = d.visible === 'true'; d.hoy = d.hoy === 'true'; d.semana = d.semana === 'true';
     if (d.hoy) for (const x of S.apps.filter((x) => x.hoy && x.id !== id)) await F.setDoc(F.doc(db, 'apps', x.id), {hoy: false}, {merge: true});
     ['incluye', 'fotos'].forEach((k) => d[k] = d[k] ? d[k].split('\n').map((x) => x.trim()).filter(Boolean) : []);
     try { await F.setDoc(F.doc(db, 'apps', id), d, {merge: true}); aviso('Guardado'); await cargarApps(); }

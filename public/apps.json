@@ -8,7 +8,7 @@
   "tipo": "web",
   "url": "https://vital-familia.web.app",
   "modelo": "pago",
-  "precio": "Plan familiar $10.000 por mes",
+  "precio": "Plan familiar $10.000 por mes o $100.000 por año",
   "prueba": 30,
   "orden": 1,
   "visible": true,
@@ -36,7 +36,7 @@
   "tipo": "web",
   "url": "https://thedomstudioweb.github.io/Tablon/",
   "modelo": "mixto",
-  "precio": "Gratis · Tablón Pro desde $4.900 por mes",
+  "precio": "Gratis · Pro $4.900 por mes o $29.900 la temporada",
   "prueba": 0,
   "orden": 2,
   "visible": true,
@@ -45,7 +45,7 @@
    "Fixture y tablas de las tres categorías",
    "Prode entre amigos",
    "Promedios y copas",
-   "Tablón Pro: Fútbol de Fantasía (mensual $4.900 o temporada $29.900)"
+   "Tablón Pro: Fútbol de Fantasía ($4.900 por mes o $29.900 la temporada, $19.900 de lanzamiento)"
   ],
   "fotos": [],
   "video": "",
@@ -73,7 +73,7 @@
    "Marcadas para lo importante",
    "Limpieza de fotos repetidas"
   ],
-  "aviso": "Por ahora solo para Android.",
+  "aviso": "Por ahora solo para Android. Gratis.",
   "fotos": [],
   "video": "",
   "icono": "/img/apps/galeria.svg"
@@ -145,7 +145,8 @@
   "visible": true,
   "fotos": [],
   "video": "",
-  "prueba": 0
+  "prueba": 0,
+  "aviso": "La versión gratis calcula todo. Stock, insumos y ganancia real sobre lo vendido van en una versión paga a medida: consultanos."
  },
  {
   "id": "servicios",
@@ -167,7 +168,8 @@
   "visible": true,
   "fotos": [],
   "video": "",
-  "prueba": 0
+  "prueba": 0,
+  "aviso": "La versión gratis calcula todo. Stock, insumos y ganancia real sobre lo vendido van en una versión paga a medida: consultanos."
  },
  {
   "id": "vector",
@@ -322,7 +324,8 @@
   "incluye": [
    "Ficha de mascotas y dueños",
    "Turnos y recordatorios",
-   "Historia clínica"
+   "Historia clínica",
+   "Turnos online con confirmación (DOMino Turnos)"
   ],
   "visible": true,
   "fotos": [],
@@ -344,7 +347,8 @@
   "incluye": [
    "Clases con cupos y salones",
    "Turnos por silla, camilla o cabina",
-   "Cuotas y aptos médicos"
+   "Cuotas y aptos médicos",
+   "Turnos online con confirmación (DOMino Turnos)"
   ],
   "visible": true,
   "fotos": [],
@@ -491,19 +495,108 @@
   "gondola": "centros",
   "icono": "/img/apps/claudio.svg",
   "url": "",
-  "modelo": "pronto",
-  "precio": "Próximamente",
+  "modelo": "centro",
+  "precio": "USD 200 de instalación + USD 20 por mes",
   "orden": 8,
-  "descripcion": "Un asistente que te habla: te cuenta los pendientes del día, te recuerda a quién llamar y responde sobre tu agenda y tu negocio.",
+  "descripcion": "Asistente de voz que maneja el teléfono, te cuenta los pendientes del día, transcribe y resume reuniones, y se suma a los centros de gestión para recordar llamados y entrevistas.",
   "incluye": [
    "Resumen de pendientes a la mañana",
+   "Modo reunión: transcribe y resume",
    "Recordatorios de llamados y entrevistas",
-   "Se suma a los centros de gestión"
+   "Android y Windows"
   ],
   "visible": true,
   "fotos": [],
   "video": "",
   "prueba": 0,
   "tipo": "web"
+ },
+ {
+  "id": "padrinos",
+  "nombre": "Club de Padrinos",
+  "bajada": "Tus clientes te traen clientes",
+  "gondola": "centros",
+  "monograma": "P",
+  "orden": 9,
+  "descripcion": "Tarjeta de padrino con puntos y carga de referidos que entran directo a tu sistema de ventas. Cada cliente recibe su tarjeta por WhatsApp, sin claves.",
+  "incluye": [
+   "Tarjeta personal por enlace",
+   "Puntos, canjes y vencimientos",
+   "Referidos que entran como consulta"
+  ],
+  "visible": true,
+  "fotos": [],
+  "video": "",
+  "prueba": 0,
+  "tipo": "web",
+  "url": "",
+  "modelo": "pronto",
+  "precio": "Próximamente"
+ },
+ {
+  "id": "gestoria",
+  "nombre": "DOMino Gestoría",
+  "bajada": "Los papeles de cada vehículo en orden",
+  "gondola": "centros",
+  "monograma": "G",
+  "orden": 10,
+  "descripcion": "Para gestores: legajo digital de cada vehículo, formularios y seguimiento de cada trámite hasta la entrega.",
+  "incluye": [
+   "Legajo digital por vehículo",
+   "Formularios listos para completar",
+   "Estado de cada trámite"
+  ],
+  "visible": true,
+  "fotos": [],
+  "video": "",
+  "prueba": 0,
+  "tipo": "web",
+  "url": "",
+  "modelo": "pronto",
+  "precio": "Próximamente"
+ },
+ {
+  "id": "agenda-excel",
+  "nombre": "Agenda a Excel",
+  "bajada": "Tu agenda de papel, ordenada en una planilla",
+  "gondola": "herramientas",
+  "monograma": "A",
+  "orden": 8,
+  "descripcion": "Sacale fotos a tu agenda escrita a mano: la app reconoce nombres, teléfonos y notas y los ordena en una planilla lista para importar.",
+  "incluye": [
+   "Lectura de agendas manuscritas",
+   "Nombre, teléfono y observaciones",
+   "Planilla lista para importar"
+  ],
+  "visible": true,
+  "fotos": [],
+  "video": "",
+  "prueba": 0,
+  "tipo": "web",
+  "url": "",
+  "modelo": "pronto",
+  "precio": "Próximamente"
+ },
+ {
+  "id": "correo",
+  "nombre": "DOMino Correo",
+  "bajada": "Todas tus casillas en un solo lugar",
+  "gondola": "herramientas",
+  "monograma": "C",
+  "orden": 9,
+  "descripcion": "Juntá Gmail, Yahoo y la casilla de tu empresa en una sola bandeja, sin perderte lo que llega.",
+  "incluye": [
+   "Varias casillas en una bandeja",
+   "Avisos de lo nuevo",
+   "Responder desde la misma app"
+  ],
+  "visible": true,
+  "fotos": [],
+  "video": "",
+  "prueba": 0,
+  "tipo": "web",
+  "url": "",
+  "modelo": "pronto",
+  "precio": "Próximamente"
  }
 ]

@@ -52,6 +52,10 @@ const firma = () => `<div class="firma">Hecho en Mendoza<br>Desarrollado por <a 
 const quedan = () => S.cupo == null ? null : Math.max(0, CUPO_REGISTRO - S.cupo);
 
 /* ---------- pantallas ---------- */
+function nombreCorto() {
+  const n = (S.user?.displayName || '').trim(); const p = n.split(' ')[0];
+  return !n ? 'adelante' : (p.length < 4 ? n : p); // «The DOM Studio Web» queda entero, «Daniel Arancibia» queda Daniel
+}
 function luces(on, animar = true) {
   document.body.classList.toggle('luces', on);
   if (!animar) document.querySelectorAll('.fachada .adentro,.fachada .luz').forEach((e) => e.style.animation = 'none');
@@ -59,7 +63,7 @@ function luces(on, animar = true) {
 function tecla() {
   const on = document.body.classList.contains('luces');
   const t = $('.tecla'); if (!t) return;
-  t.querySelector('b').textContent = on ? (S.user ? `¡Pasá, ${(S.user.displayName || '').split(' ')[0] || 'adelante'}!` : 'Luces prendidas') : 'Prendé las luces';
+  t.querySelector('b').textContent = on ? (S.user ? `¡Pasá, ${nombreCorto()}!` : 'Luces prendidas') : 'Prendé las luces';
   t.querySelector('span').textContent = on ? 'El almacén está abierto para vos.' : (S.fb ? 'Entrá con tu cuenta de Google y se prende la tienda.' : 'Tocá la llave para prender la tienda.');
   t.querySelector('.llave').setAttribute('aria-pressed', on);
 }
@@ -190,7 +194,7 @@ async function cuenta() {
     <label for="nom">Nombre y apellido</label><input class="campo" id="nom" autocomplete="name" value="${esc(S.user.displayName || '')}">
     <label for="wsp">WhatsApp</label><input class="campo" id="wsp" type="tel" inputmode="tel" autocomplete="tel" placeholder="261 555 1234">
     <button class="btn" id="anotar" style="margin-top:14px;width:100%">Anotarme</button></div>`;
-  main.innerHTML = `<div class="caja entra"><h2>Hola, ${esc((S.user.displayName || '').split(' ')[0] || 'bienvenido')}</h2><p>${esc(S.user.email)}</p>
+  main.innerHTML = `<div class="caja entra"><h2>Hola, ${esc(nombreCorto())}</h2><p>${esc(S.user.email)}</p>
     <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">${S.admin ? '<a class="btn chico" href="#/panel">Panel de la tienda</a>' : ''}<button class="btn sec chico" id="salir">Salir</button></div></div>${bloque}${firma()}`;
   $('#salir').onclick = () => A.signOut(auth);
   $('#anotar')?.addEventListener('click', async () => {
@@ -269,8 +273,10 @@ async function ruta() {
   else if (p === 'panel') await panel();
   else inicio();
   if (p) main.focus({preventScroll: true});
+  window.scrollTo(0, 0); requestAnimationFrame(() => window.scrollTo(0, 0));
 }
 window.addEventListener('hashchange', ruta);
+try { history.scrollRestoration = 'manual'; } catch {}
 
 (async () => {
   try { S.fb = await iniciarFirebase(); } catch (e) { console.warn('Firebase no disponible', e); S.fb = null; }

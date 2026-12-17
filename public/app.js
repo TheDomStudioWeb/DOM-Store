@@ -49,6 +49,8 @@ const icono = (a, cls = 'ic') => a.icono
   : `<span class="${cls}" style="background:${esc(a.color || '#16181C')}" aria-hidden="true"><span class="mono">${esc(a.monograma || (a.nombre || '?')[0])}</span></span>`;
 const estrellas = (p) => { const r = Math.round(p); return `<span class="estrellas" aria-label="${p.toFixed(1)} de 5">${'★'.repeat(r)}<span style="color:#555">${'★'.repeat(5 - r)}</span></span>`; };
 const firma = () => `<div class="firma">Hecho en Mendoza<br>Desarrollado por <a href="https://thedomstudioweb.github.io/" target="_blank" rel="noopener">The DOM Studio Web</a> · <a href="https://wa.me/542613431216" target="_blank" rel="noopener">WhatsApp 261-3431216</a> · <a href="mailto:thedomstudioweb@gmail.com">thedomstudioweb@gmail.com</a></div>`;
+const contar = (id, campo) => { if (!S.fb) return; const {F, db} = S.fb; F.setDoc(F.doc(db, 'estadisticas', id), {[campo]: F.increment(1)}, {merge: true}).catch(() => {}); };
+const unaVez = (k) => { try { if (sessionStorage.getItem(k)) return false; sessionStorage.setItem(k, '1'); } catch {} return true; };
 const quedan = () => S.cupo == null ? null : Math.max(0, CUPO_REGISTRO - S.cupo);
 
 /* ---------- pantallas ---------- */
@@ -111,6 +113,9 @@ async function ficha(id) {
   document.title = `${a.nombre} · DOM Store`;
   const pronto = a.modelo === 'pronto';
   const accion = a.tipo === 'apk' ? 'Descargar para Android' : 'Abrir e instalar';
+  // Para descargar o abrir hay que entrar con la cuenta: así queda registro de quién se lleva cada app.
+  const irBtn = (txt) => S.user ? `<a class="btn" id="ir" href="${esc(a.url)}" target="_blank" rel="noopener">${txt}</a>`
+    : `<button class="btn" id="ir-login" type="button">Entrá con Google para ${a.tipo === 'apk' ? 'descargar' : a.modelo === 'centro' ? 'ver la demo' : 'abrirla'}</button>`;
   const prueba = a.modelo === 'pago' ? `<div class="prueba"><b>${a.prueba || 30} días de prueba sin cargo.</b> Después, si te sirve, seguís con el abono.</div>`
     : a.modelo === 'mixto' ? '<div class="prueba"><b>Gratis para usar.</b> Las funciones Pro se pagan aparte.</div>'
     : a.modelo === 'centro' ? '<div class="prueba"><b>Se arma a medida de tu negocio.</b> Mirá la demo y escribinos para contarte cómo quedaría con tus datos.</div>' : '';
@@ -119,15 +124,21 @@ async function ficha(id) {
   main.innerHTML = `<a class="volver" href="#/">← Volver a las góndolas</a>
   <div class="cabeza entra">${icono(a)}<div><h1>${esc(a.nombre)}</h1><p>${esc(a.bajada)}</p><div class="prom" id="prom"></div></div></div>
   <div class="precio entra"><div class="p">${esc(a.precio)}</div>${prueba}
-    <div class="acciones">${a.modelo === 'centro' ? `${a.url ? `<a class="btn" id="ir" href="${esc(a.url)}" target="_blank" rel="noopener">Ver la demo</a>` : ''}<a class="btn${a.url ? ' sec' : ''}" href="${wsp}" target="_blank" rel="noopener">Consultar por WhatsApp</a>`
-      : pronto ? '<button class="btn" disabled>Disponible pronto</button>' : `<a class="btn" id="ir" href="${esc(a.url)}" target="_blank" rel="noopener">${accion}</a>`}<button class="btn sec" id="comp">Compartir</button></div>
+    <div class="acciones">${a.modelo === 'centro' ? `${a.url ? `${irBtn('Ver la demo')}` : ''}<a class="btn${a.url ? ' sec' : ''}" href="${wsp}" target="_blank" rel="noopener">Consultar por WhatsApp</a>`
+      : pronto ? '<button class="btn" disabled>Disponible pronto</button>' : irBtn(accion)}<button class="btn sec" id="comp">Compartir</button></div>
     ${a.aviso ? `<div class="aviso-ficha">${esc(a.aviso)}</div>` : ''}</div>
   <h2 class="sec-t">Cómo se ve</h2><div class="fotos">${fotos}</div>
   ${a.video ? `<video src="${esc(a.video)}" controls playsinline preload="metadata" style="margin-top:12px"></video>` : ''}
   <h2 class="sec-t">De qué se trata</h2><p class="desc">${esc(a.descripcion)}</p>
   ${(a.incluye || []).length ? `<ul class="incl">${a.incluye.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}
   <h2 class="sec-t">Opiniones</h2><div id="ops"></div>${firma()}`;
-  $('#ir')?.addEventListener('click', () => guardarBolsa(a.id));
+  $('#ir-login')?.addEventListener('click', entrar);
+  $('#ir')?.addEventListener('click', () => {
+    guardarBolsa(a.id); contar(a.id, 'descargas');
+    const {F, db} = S.fb || {};
+    if (F && S.user) F.addDoc(F.collection(db, 'descargas'), {app: a.id, uid: S.user.uid, email: S.user.email || '', nombre: S.user.displayName || '', ts: F.serverTimestamp()}).catch(() => {});
+  });
+  if (unaVez('v-' + a.id)) contar(a.id, 'vistas');
   $('#comp').onclick = async () => {
     const d = {title: `${a.nombre} en DOM Store`, text: `${a.nombre}: ${a.bajada}`, url: location.href};
     try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(d.url); aviso('Enlace copiado'); } } catch {}
@@ -225,6 +236,13 @@ async function panel() {
   let regs = [];
   try { regs = (await F.getDocs(F.query(F.collection(db, 'registros'), F.orderBy('numero')))).docs.map((d) => d.data()); } catch (e) { console.warn(e); }
   const nube = (await F.getDocs(F.collection(db, 'apps'))).size;
+  const est = {}; try { (await F.getDocs(F.collection(db, 'estadisticas'))).forEach((d) => est[d.id] = d.data()); } catch (e) { console.warn(e); }
+  let ult = []; try { ult = (await F.getDocs(F.query(F.collection(db, 'descargas'), F.orderBy('ts', 'desc'), F.limit(30)))).docs.map((d) => d.data()); } catch (e) { console.warn(e); }
+  const nom = (id) => S.apps.find((x) => x.id === id)?.nombre || id;
+  const filas = S.apps.map((x) => [x.nombre, est[x.id]?.vistas || 0, est[x.id]?.descargas || 0]).sort((a, b) => b[1] - a[1]);
+  const estad = `<div class="caja"><h2>Visitas · ${est.tienda?.vistas || 0} a la tienda</h2><p>Se cuenta una visita por persona cada vez que abre la tienda o una ficha.</p>
+    <table><tr><th>App</th><th>Vistas</th><th>Descargas</th></tr>${filas.map((f) => `<tr><td>${esc(f[0])}</td><td>${f[1]}</td><td>${f[2]}</td></tr>`).join('')}</table></div>
+    <div class="caja"><h2>Últimas descargas</h2>${ult.length ? `<table><tr><th>Quién</th><th>App</th><th>Cuándo</th></tr>${ult.map((d) => `<tr><td>${esc(d.nombre || d.email)}<br><small>${esc(d.email)}</small></td><td>${esc(nom(d.app))}</td><td>${d.ts?.toDate ? d.ts.toDate().toLocaleString('es-AR', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'}) : ''}</td></tr>`).join('')}</table>` : '<p>Todavía nadie.</p>'}</div>`;
   const sel = (id, v, ops) => `<select id="${id}">${ops.map(([k, t]) => `<option value="${k}"${k === v ? ' selected' : ''}>${t}</option>`).join('')}</select>`;
   const form = (a) => `<details class="panel-app"${a.id ? '' : ' open'}><summary>${icono(a)}<span>${esc(a.nombre || 'App nueva')}</span></summary><form data-id="${esc(a.id || '')}">
     ${a.id ? '' : '<label>Identificador (sin espacios, ej. mi-app)</label><input class="campo" name="id" required pattern="[a-z0-9-]+">'}
@@ -239,7 +257,7 @@ async function panel() {
     <button class="btn" style="margin-top:14px">Guardar</button></form></details>`;
   main.innerHTML = `<a class="volver" href="#/cuenta">← Cuenta</a><div class="cartel"><small>PANEL DEL DUEÑO</small><h1 style="font-size:34px">Trastienda</h1></div>
     ${nube ? '' : '<div class="caja"><h2>Catálogo inicial</h2><p>La nube está vacía: la tienda muestra el catálogo del archivo apps.json. Pasalo a la nube para editarlo desde acá.</p><button class="btn" id="importar" style="margin-top:12px">Pasar catálogo a la nube</button></div>'}
-    <div class="caja"><h2>Primeros 50 · ${regs.length} anotados</h2>${regs.length ? `<table><tr><th>N.º</th><th>Nombre</th><th>WhatsApp</th></tr>${regs.map((r) => `<tr><td>${r.numero}</td><td>${esc(r.nombre)}</td><td><a href="https://wa.me/${esc(r.whatsapp.replace(/\D/g, '').replace(/^0?/, '549'))}" target="_blank" rel="noopener">${esc(r.whatsapp)}</a></td></tr>`).join('')}</table>` : '<p>Todavía nadie.</p>'}</div>
+    ${estad}<div class="caja"><h2>Primeros 50 · ${regs.length} anotados</h2>${regs.length ? `<table><tr><th>N.º</th><th>Nombre</th><th>WhatsApp</th></tr>${regs.map((r) => `<tr><td>${r.numero}</td><td>${esc(r.nombre)}</td><td><a href="https://wa.me/${esc(r.whatsapp.replace(/\D/g, '').replace(/^0?/, '549'))}" target="_blank" rel="noopener">${esc(r.whatsapp)}</a></td></tr>`).join('')}</table>` : '<p>Todavía nadie.</p>'}</div>
     <h2 class="sec-t">Apps</h2>${S.apps.map(form).join('')}${form({})}`;
   $('#importar')?.addEventListener('click', async () => {
     const lista = await (await fetch('/apps.json', {cache: 'no-cache'})).json();
@@ -282,6 +300,7 @@ try { history.scrollRestoration = 'manual'; } catch {}
   try { S.fb = await iniciarFirebase(); } catch (e) { console.warn('Firebase no disponible', e); S.fb = null; }
   await cargarApps();
   await leerCupo();
+  if (unaVez('v-tienda')) contar('tienda', 'vistas');
   ruta();
   if (!S.fb) { try { luces(!!localStorage.getItem('luces'), false); tecla(); } catch {} }
   if (S.fb) S.fb.A.onAuthStateChanged(S.fb.auth, (u) => {

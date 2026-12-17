@@ -37,6 +37,29 @@ service cloud.firestore {
         && existsAfter(/databases/$(database)/documents/registros/$(request.auth.uid)));
     }
 
+    // Contadores de visitas y descargas: cualquiera suma de a 1, nadie resta ni pone números a mano.
+    function sumaUno(f) {
+      return !(f in request.resource.data)
+        || (resource != null && f in resource.data && request.resource.data[f] == resource.data[f])
+        || request.resource.data[f] == ((resource == null || !(f in resource.data)) ? 0 : resource.data[f]) + 1;
+    }
+    match /estadisticas/{id} {
+      allow read: if true;
+      allow create, update: if request.resource.data.keys().hasOnly(['vistas', 'descargas']) && sumaUno('vistas') && sumaUno('descargas');
+      allow delete: if admin();
+    }
+
+    // Quién abrió o descargó cada app (solo lo ve el dueño).
+    match /descargas/{id} {
+      allow read, delete: if admin();
+      allow create: if logueado() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['app', 'uid', 'email', 'nombre', 'ts'])
+        && request.resource.data.app is string && request.resource.data.app.size() <= 40
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.nombre is string && request.resource.data.nombre.size() <= 100
+        && request.resource.data.ts == request.time;
+    }
+
     // Registro de cada persona: lo ve ella y el dueño. El número tiene que coincidir con el contador.
     match /registros/{uid} {
       allow read: if admin() || (logueado() && request.auth.uid == uid);

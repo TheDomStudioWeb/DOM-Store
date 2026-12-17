@@ -20,6 +20,12 @@ Debajo están las góndolas de madera, con cada app como una cajita y una etique
 - **Mi bolsa**: las apps que la persona abrió o bajó desde ese teléfono.
 - **Cuenta**: entrar con Google, anotarse entre los primeros 50 (nombre y WhatsApp) y, para Daniel, el Panel.
 
+## Entrar para descargar
+Cualquiera puede mirar la tienda y las fichas, pero para abrir, descargar o ver la demo de una app hay que entrar con la cuenta de Google. Así Daniel sabe quién se lleva cada app.
+
+## Visitas
+La tienda cuenta las visitas (una por persona cada vez que abre la tienda o una ficha) y las descargas de cada app. Daniel las ve en el Panel, junto con la lista de las últimas descargas: quién, qué app y cuándo.
+
 ## Los primeros 50
 Quien se anota recibe un número (del 1 al 50) y las apps pagas le quedan 3 meses gratis. El contador de la pizarra del inicio baja solo. Daniel ve la lista en el Panel con el WhatsApp de cada uno para escribirles. La activación de los 3 meses todavía es manual, hasta que esté la etapa de cobros.
 

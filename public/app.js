@@ -11,7 +11,7 @@ const GONDOLAS = [
 ];
 const S = {apps: [], fb: null, user: null, cupo: null, admin: false};
 let avisoT;
-const aviso = (t) => { const a = $('#aviso'); a.textContent = t; a.classList.add('ver'); clearTimeout(avisoT); avisoT = setTimeout(() => a.classList.remove('ver'), 2600); };
+const aviso = (t) => { const a = $('#aviso'); a.textContent = t; a.classList.add('ver'); clearTimeout(avisoT); avisoT = setTimeout(() => a.classList.remove("ver"), t.length > 40 ? 7000 : 2600); };
 
 /* ---------- Firebase (opcional: sin configuración la tienda igual muestra el catálogo) ---------- */
 async function iniciarFirebase() {
@@ -166,7 +166,10 @@ async function entrar() {
   const {A, auth} = S.fb;
   try { await A.signInWithPopup(auth, new A.GoogleAuthProvider()); } catch (e) {
     if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment') await A.signInWithRedirect(auth, new A.GoogleAuthProvider());
-    else if (e.code !== 'auth/popup-closed-by-user') aviso('No se pudo entrar. Probá de nuevo.');
+    else if (e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') {
+      const M = {'auth/operation-not-allowed': 'El ingreso con Google no está habilitado', 'auth/unauthorized-domain': 'Falta autorizar este dominio', 'auth/network-request-failed': 'Sin conexión', 'auth/internal-error': 'Error interno de Google'};
+      aviso(`No se pudo entrar: ${M[e.code] || ''} (${e.code || e.message})`); console.warn(e);
+    }
   }
 }
 async function cuenta() {

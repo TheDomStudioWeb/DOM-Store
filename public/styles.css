@@ -130,7 +130,7 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}th,td{t
 .nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;font:700 11px var(--sans);color:var(--gris)}
 .nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nav a.on{color:var(--oro)}
-#aviso{position:fixed;left:50%;bottom:calc(var(--nav) + var(--safe) + 14px);transform:translateX(-50%) translateY(20px);opacity:0;transition:.3s;background:var(--crema);color:var(--noir);font-weight:800;font-size:14px;padding:12px 18px;border-radius:4px;z-index:30;max-width:90vw;text-align:center;pointer-events:none}
+#aviso{white-space:normal;position:fixed;left:50%;bottom:calc(var(--nav) + var(--safe) + 14px);transform:translateX(-50%) translateY(20px);opacity:0;transition:.3s;background:var(--crema);color:var(--noir);font-weight:800;font-size:14px;padding:12px 18px;border-radius:4px;z-index:30;max-width:90vw;text-align:center;pointer-events:none}
 #aviso.ver{opacity:1;transform:translateX(-50%)}
 .entra{animation:entra .45s cubic-bezier(.22,1,.36,1) both}
 @keyframes entra{from{opacity:0;transform:translateY(14px)}}

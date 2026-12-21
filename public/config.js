@@ -11,5 +11,5 @@ export const firebaseConfig = {
 // Cuentas que pueden entrar al panel (tienen que coincidir con firestore.rules).
 export const ADMINS = ["solocorel5@gmail.com"];
 export const CUPO_REGISTRO = 50;
-// Dirección de la ciudad. Cuando esté publicada va 'https://thedomstudioweb.github.io/'; vacía, no se muestra «Ver su edificio».
-export const CIUDAD = '';
+// Dirección de la ciudad (web oficial): cada ficha enlaza a su edificio con #<id>. Vacía, no se muestra «Ver su edificio».
+export const CIUDAD = 'https://thedomstudioweb.github.io/';

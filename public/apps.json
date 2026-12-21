@@ -47,7 +47,11 @@
    "Promedios y copas",
    "Tablón Pro: Fútbol de Fantasía ($4.900 por mes o $29.900 la temporada, $19.900 de lanzamiento)"
   ],
-  "fotos": [],
+  "fotos": [
+   "/img/capturas/tablon-1.webp",
+   "/img/capturas/tablon-2.webp",
+   "/img/capturas/tablon-3.webp"
+  ],
   "video": "",
   "icono": "/img/apps/tablon.svg",
   "semana": true,
@@ -97,7 +101,9 @@
    "Mapa satelital y vista 3D",
    "Cinta Interior para ambientes"
   ],
-  "fotos": [],
+  "fotos": [
+   "/img/capturas/cinta-1.webp"
+  ],
   "video": "",
   "icono": "/img/apps/cinta.png"
  },
@@ -143,7 +149,10 @@
    "Opción para responsables inscriptos (IVA)"
   ],
   "visible": true,
-  "fotos": [],
+  "fotos": [
+   "/img/capturas/ganancias-1.webp",
+   "/img/capturas/ganancias-2.webp"
+  ],
   "video": "",
   "prueba": 0,
   "aviso": "La versión gratis calcula todo. Stock, insumos y ganancia real sobre lo vendido van en una versión paga a medida: consultanos."
@@ -166,7 +175,10 @@
    "Precio final sugerido"
   ],
   "visible": true,
-  "fotos": [],
+  "fotos": [
+   "/img/capturas/servicios-1.webp",
+   "/img/capturas/servicios-2.webp"
+  ],
   "video": "",
   "prueba": 0,
   "aviso": "La versión gratis calcula todo. Stock, insumos y ganancia real sobre lo vendido van en una versión paga a medida: consultanos."
@@ -191,7 +203,10 @@
    "Ajuste de colores y detalle",
    "Descarga directa"
   ],
-  "fotos": [],
+  "fotos": [
+   "/img/capturas/vector-1.webp",
+   "/img/capturas/vector-2.webp"
+  ],
   "video": "",
   "icono": "/img/apps/vector.png"
  },
@@ -214,7 +229,9 @@
    "Nada se sube a internet"
   ],
   "visible": true,
-  "fotos": [],
+  "fotos": [
+   "/img/capturas/escaner-1.webp"
+  ],
   "video": "",
   "prueba": 0
  },
@@ -305,7 +322,10 @@
    "Equipo con niveles y permisos"
   ],
   "visible": true,
-  "fotos": [],
+  "fotos": [
+   "/img/capturas/profesional-1.webp",
+   "/img/capturas/profesional-2.webp"
+  ],
   "video": "",
   "prueba": 0
  },
@@ -328,7 +348,10 @@
    "Turnos online con confirmación (DOMino Turnos)"
   ],
   "visible": true,
-  "fotos": [],
+  "fotos": [
+   "/img/capturas/veterinaria-1.webp",
+   "/img/capturas/veterinaria-2.webp"
+  ],
   "video": "",
   "prueba": 0
  },
@@ -351,7 +374,10 @@
    "Turnos online con confirmación (DOMino Turnos)"
   ],
   "visible": true,
-  "fotos": [],
+  "fotos": [
+   "/img/capturas/bienestar-1.webp",
+   "/img/capturas/bienestar-2.webp"
+  ],
   "video": "",
   "prueba": 0
  },
@@ -373,7 +399,10 @@
    "Planos y recorrido 3D"
   ],
   "visible": true,
-  "fotos": [],
+  "fotos": [
+   "/img/capturas/inmobiliaria-1.webp",
+   "/img/capturas/inmobiliaria-2.webp"
+  ],
   "video": "",
   "prueba": 0
  },
@@ -395,7 +424,9 @@
    "Entrevistas, contratos e informes"
   ],
   "visible": true,
-  "fotos": [],
+  "fotos": [
+   "/img/capturas/hub-1.webp"
+  ],
   "video": "",
   "prueba": 0,
   "aviso": "Para entrar a la demo: usuario «Andrea Gerencia» y clave «demo»."
@@ -440,7 +471,9 @@
    "Varias cuentas de Gmail"
   ],
   "visible": true,
-  "fotos": [],
+  "fotos": [
+   "/img/capturas/calendario-1.webp"
+  ],
   "video": "",
   "prueba": 0
  },
@@ -484,7 +517,9 @@
    "Publicación automática"
   ],
   "visible": true,
-  "fotos": [],
+  "fotos": [
+   "/img/capturas/redes-1.webp"
+  ],
   "video": "",
   "prueba": 0,
   "tipo": "web"
@@ -529,7 +564,9 @@
    "Android y Windows"
   ],
   "visible": true,
-  "fotos": [],
+  "fotos": [
+   "/img/capturas/claudio-1.webp"
+  ],
   "video": "",
   "prueba": 0,
   "tipo": "web"

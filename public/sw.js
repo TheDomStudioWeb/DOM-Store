@@ -1,5 +1,5 @@
-const V = 'domstore-v11';
-const BASE = ['/', '/index.html', '/styles.css', '/app.js', '/config.js', '/apps.json', '/manifest.webmanifest', '/icons/icon-192.png', '/fonts/cinzel-latin-700-normal.woff2', '/fonts/montserrat-latin-500-normal.woff2', '/fonts/montserrat-latin-700-normal.woff2', '/fonts/montserrat-latin-800-normal.woff2'];
+const V = 'domstore-v12';
+const BASE = ['/', '/index.html', '/styles.css', '/app.js', '/catalogo.js', '/config.js', '/apps.json', '/manifest.webmanifest', '/icons/icon-192.png', '/fonts/cinzel-latin-700-normal.woff2', '/fonts/montserrat-latin-500-normal.woff2', '/fonts/montserrat-latin-700-normal.woff2', '/fonts/montserrat-latin-800-normal.woff2'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(BASE))); self.skipWaiting(); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k))))); self.clients.claim(); });
 // Red primero (para ver siempre el catálogo al día); si no hay conexión, lo guardado.

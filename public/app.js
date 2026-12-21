@@ -1,14 +1,17 @@
-import {firebaseConfig, ADMINS, CUPO_REGISTRO} from './config.js';
+import {firebaseConfig, ADMINS, CUPO_REGISTRO, CIUDAD} from './config.js';
+import {leerCatalogo} from './catalogo.js';
 
 const $ = (s, r = document) => r.querySelector(s);
-const main = $('#main');
+const main = $('#main'), panelFicha = $('#ficha'), velo = $('#velo');
+const WA = 'https://wa.me/5492613431216';
+const wsp = (t) => `${WA}?text=${encodeURIComponent(t)}`;
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const GONDOLAS = [
   {k: 'apps', t: 'Apps', s: 'para vos y tu familia'},
   {k: 'herramientas', t: 'Herramientas', s: 'útiles para el día a día'},
   {k: 'centros', t: 'Centros de gestión', s: 'a medida de tu negocio'},
 ];
-const S = {apps: [], fb: null, user: null, cupo: null, admin: false};
+const S = {apps: [], fb: null, user: null, cupo: null, admin: false, vista: null};
 let avisoT;
 const aviso = (t) => { const a = $('#aviso'); a.textContent = t; a.classList.add('ver'); clearTimeout(avisoT); avisoT = setTimeout(() => a.classList.remove("ver"), t.length > 40 ? 7000 : 2600); };
 
@@ -20,22 +23,8 @@ async function iniciarFirebase() {
   const a = app.initializeApp(firebaseConfig);
   return {auth: auth.getAuth(a), A: auth, db: fs.getFirestore(a), F: fs};
 }
-async function cargarApps() {
-  let lista = [];
-  if (S.fb) {
-    try {
-      const {F, db} = S.fb;
-      const snap = await F.getDocs(F.collection(db, 'apps'));
-      lista = snap.docs.map((d) => ({id: d.id, ...d.data()}));
-    } catch (e) { console.warn('catálogo en la nube no disponible', e); }
-  }
-  let base = [];
-  try { base = await (await fetch('/apps.json', {cache: 'no-cache'})).json(); } catch {}
-  // La nube manda; lo que falte (campos o apps nuevas) sale del archivo apps.json.
-  const porId = Object.fromEntries(base.map((a) => [a.id, a]));
-  lista = lista.length ? [...lista.map((a) => a.editado ? {...(porId[a.id] || {}), ...a} : {...a, ...(porId[a.id] || {})}), ...base.filter((b) => !lista.some((a) => a.id === b.id))] : base;
-  S.apps = lista.filter((a) => a.visible !== false).sort((a, b) => (a.orden ?? 99) - (b.orden ?? 99));
-}
+// El catálogo se arma en catalogo.js, que también usa la ciudad de la web: un cambio se ve en las dos.
+async function cargarApps() { S.apps = await leerCatalogo(); }
 async function leerCupo() {
   if (!S.fb) return;
   try { const {F, db} = S.fb; const d = await F.getDoc(F.doc(db, 'meta', 'registros')); S.cupo = d.exists() ? d.data().total : 0; } catch { S.cupo = null; }
@@ -53,10 +42,12 @@ const precioCorto = (a) => a.modelo === 'gratis' ? 'Gratis' : a.modelo === 'mixt
 const fichaApp = (a, {chica = false, bajada = false} = {}) => `<a class="ficha${chica ? ' chica' : ''}${a.modelo === 'pronto' ? ' pronto' : ''}" href="#/app/${esc(a.id)}"><span class="cara">${imgApp(a)}</span><span class="eje"></span><span class="txt"><b>${esc(a.nombre)}</b><span class="pre">${esc(precioCorto(a))}</span>${bajada ? `<span class="baj">${esc(a.bajada)}</span>` : ''}</span></a>`;
 const cadena = (n) => `<div class="cadena" aria-hidden="true">${Array.from({length: n}, (_, i) => `<i style="animation-delay:${(i * 0.09).toFixed(2)}s"></i>`).join('')}</div>`;
 const pips = (p) => { const r = Math.round(p); return `<span class="pips" aria-label="${p.toFixed(1).replace('.', ',')} de 5">${[1, 2, 3, 4, 5].map((n) => `<i class="${n <= r ? 'on' : ''}"></i>`).join('')}</span>`; };
-const firma = () => `<div class="firma">Hecho en Mendoza<br>Desarrollado por <a href="https://thedomstudioweb.github.io/" target="_blank" rel="noopener">The DOM Studio Web</a> · <a href="https://wa.me/542613431216" target="_blank" rel="noopener">WhatsApp 261-3431216</a> · <a href="mailto:thedomstudioweb@gmail.com">thedomstudioweb@gmail.com</a></div>`;
+const firma = () => `<div class="firma">Hecho en Mendoza<br>Desarrollado por <a href="https://thedomstudioweb.github.io/" target="_blank" rel="noopener">The DOM Studio Web</a> · <a href="${WA}" target="_blank" rel="noopener">WhatsApp 261-3431216</a> · <a href="mailto:thedomstudioweb@gmail.com">thedomstudioweb@gmail.com</a></div>`;
 const contar = (id, campo) => { if (!S.fb) return; const {F, db} = S.fb; F.setDoc(F.doc(db, 'estadisticas', id), {[campo]: F.increment(1)}, {merge: true}).catch(() => {}); };
 const unaVez = (k) => { try { if (sessionStorage.getItem(k)) return false; sessionStorage.setItem(k, '1'); } catch {} return true; };
 const quedan = () => S.cupo == null ? null : Math.max(0, CUPO_REGISTRO - S.cupo);
+
+const enObra = (a) => a.modelo === 'pronto';
 
 /* ---------- pantallas ---------- */
 function nombreCorto() {
@@ -66,13 +57,18 @@ function nombreCorto() {
 function luces(on) { document.body.classList.toggle('luces', on); }
 const FILTROS = [['todas', 'Todas'], ['apps', 'Apps'], ['herramientas', 'Herramientas'], ['centros', 'Centros de gestión']];
 function grilla(filtro = 'todas') {
-  return S.apps.filter((a) => filtro === 'todas' || (a.gondola || 'apps') === filtro).map((a) => fichaApp(a)).join('');
+  return S.apps.filter((a) => !enObra(a)).filter((a) => filtro === 'todas' || (a.gondola || 'apps') === filtro).map((a) => fichaApp(a)).join('');
 }
 function conChips(contenedor) {
   const chips = main.querySelectorAll('.chips button');
   chips.forEach((b) => b.onclick = () => { chips.forEach((x) => x.setAttribute('aria-pressed', x === b)); $(contenedor).innerHTML = grilla(b.dataset.f); });
 }
 const chipsHtml = () => `<div class="chips" role="group" aria-label="Filtrar">${FILTROS.map(([k, t], i) => `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${t}</button>`).join('')}</div>`;
+// Lo que todavía no abrió va aparte, para no mezclarlo con lo que ya se puede usar.
+function obra() {
+  const l = S.apps.filter(enObra);
+  return l.length ? `<section class="obra" id="obra"><h2>En obra</h2><p>${l.length === 1 ? 'Una app que se está construyendo' : `${l.length} apps que se están construyendo`}. Tocá una y pedí que te avisemos cuando abra.</p><div class="fichas">${l.map((a) => fichaApp(a)).join('')}</div></section>` : '';
+}
 function inicio() {
   const q = quedan();
   const hoy = S.apps.find((a) => a.hoy) || S.apps[0];
@@ -93,12 +89,12 @@ function inicio() {
     </div>
     ${pizarra}
     <div class="seccion"><h2>Todas las fichas</h2>${cadena(24)}</div>
-    ${chipsHtml()}<div class="fichas" id="todas">${grilla()}</div>${firma()}`;
+    ${chipsHtml()}<div class="fichas" id="todas">${grilla()}</div>${obra()}${firma()}`;
   conChips('#todas');
   $('#prender')?.addEventListener('click', entrar);
 }
 function todas() {
-  main.innerHTML = `<div class="seccion" style="margin-top:26px"><h1 class="titulo" style="margin:0">Fichas</h1>${cadena(16)}</div>${chipsHtml()}<div class="fichas" id="todas">${grilla()}</div>${firma()}`;
+  main.innerHTML = `<div class="seccion" style="margin-top:26px"><h1 class="titulo" style="margin:0">Fichas</h1>${cadena(16)}</div>${chipsHtml()}<div class="fichas" id="todas">${grilla()}</div>${obra()}${firma()}`;
   conChips('#todas');
 }
 function buscar() {
@@ -118,32 +114,62 @@ function misApps() {
     (b.length ? `<div class="fichas">${b.map((a) => fichaApp(a, {bajada: true})).join('')}</div>` : '<p class="vacio">Todavía no llevaste ninguna. Mirá las fichas de hoy.</p>') + firma();
 }
 
+/* ---------- ficha: al costado en la compu, desde abajo en el celular. La lista queda siempre detrás ---------- */
+function conListaQuieta(cambio, id) {
+  // Al achicarse la lista las fichas se acomodan: la que tocaste se queda en el mismo lugar de la pantalla.
+  const el = id && [...main.querySelectorAll('a.ficha')].filter((x) => x.getAttribute('href') === `#/app/${id}`)
+    .sort((a, b) => Math.abs(a.getBoundingClientRect().top - innerHeight / 2) - Math.abs(b.getBoundingClientRect().top - innerHeight / 2))[0];
+  const antes = el?.getBoundingClientRect().top; cambio();
+  if (el && antes > -80 && antes < innerHeight) window.scrollBy(0, el.getBoundingClientRect().top - antes);
+}
+function marcar(id) { main.querySelectorAll('a.ficha').forEach((x) => x.classList.toggle('sel', !!id && x.getAttribute('href') === `#/app/${id}`)); }
+const volver = () => location.replace('#/' + (S.vista || ''));
+function cerrarFicha() {
+  if (panelFicha.hidden) return;
+  const id = panelFicha.dataset.id;
+  conListaQuieta(() => { panelFicha.hidden = velo.hidden = true; document.body.classList.remove('con-ficha'); }, id);
+  marcar(null);
+  main.querySelector(`a.ficha[href="#/app/${CSS.escape(id)}"]`)?.focus({preventScroll: true});
+}
 async function ficha(id) {
   const a = S.apps.find((x) => x.id === id);
-  if (!a) { main.innerHTML = '<p class="vacio">No encontramos esa app.</p>'; return; }
+  if (!a) { aviso('No encontramos esa app'); volver(); return; }
   document.title = `${a.nombre} · DOM Store`;
-  const pronto = a.modelo === 'pronto';
   const accion = a.tipo === 'apk' ? 'Descargar para Android' : 'Abrir e instalar';
   // Para descargar o abrir hay que entrar con la cuenta: así queda registro de quién se lleva cada app.
   const irBtn = (txt) => S.user ? `<a class="btn" id="ir" href="${esc(a.url)}" target="_blank" rel="noopener">${txt}</a>`
     : `<button class="btn" id="ir-login" type="button">Entrá con Google para ${a.tipo === 'apk' ? 'descargar' : a.modelo === 'centro' ? 'ver la demo' : 'abrirla'}</button>`;
   const prueba = a.modelo === 'pago' ? `<div class="prueba"><b>${a.prueba || 30} días de prueba sin cargo.</b> Después, si te sirve, seguís con el abono.</div>`
     : a.modelo === 'mixto' ? '<div class="prueba"><b>Gratis para usar.</b> Las funciones Pro se pagan aparte.</div>'
-    : a.modelo === 'centro' ? '<div class="prueba"><b>Se arma a medida de tu negocio.</b> Mirá la demo y escribinos para contarte cómo quedaría con tus datos.</div>' : '';
-  const wsp = `https://wa.me/542613431216?text=${encodeURIComponent(`Hola Daniel, vi ${a.nombre} en DOM Store y quiero consultar.`)}`;
-  const fotos = (a.fotos || []).length ? a.fotos.map((f, i) => `<img src="${esc(f)}" alt="Pantalla ${i + 1} de ${esc(a.nombre)}" loading="lazy">`).join('') : '<div class="hueco">Las capturas de pantalla llegan pronto</div>';
-  main.innerHTML = `<div class="escenario"><a class="volver" href="#/">← Volver</a><span class="lampara" aria-hidden="true"></span><span class="haz" aria-hidden="true"></span>
-    <div class="domino" aria-hidden="true">${imgApp(a)}<div class="eje"></div><b>${esc(a.nombre)}</b><small>${esc(a.bajada)}</small></div></div>
-  <div class="ficha-cuerpo"><h1>${esc(a.nombre)}</h1><p class="bajada">${esc(a.bajada)}</p><div class="prom" id="prom"></div>
-  <div class="precio entra"><div class="p">${esc(a.precio)}</div>${prueba}
-    <div class="acciones">${a.modelo === 'centro' ? `${a.url ? `${irBtn('Ver la demo')}` : ''}<a class="btn${a.url ? ' sec' : ''}" href="${wsp}" target="_blank" rel="noopener">Consultar por WhatsApp</a>`
-      : pronto ? '<button class="btn" disabled>Disponible pronto</button>' : irBtn(accion)}<button class="btn sec" id="comp">Compartir</button></div>
+    : a.modelo === 'centro' ? `<div class="prueba"><b>Se arma a medida de tu negocio.</b> ${a.url ? 'Mirá la demo y escribinos' : 'Escribinos'} para contarte cómo quedaría con tus datos.</div>` : '';
+  const consulta = wsp(`Hola Daniel, vi ${a.nombre} en DOM Store y quiero consultar.`);
+  const botones = enObra(a) ? `<a class="btn" href="${esc(wsp(`Hola Daniel, avisame cuando abra ${a.nombre} en DOM Store.`))}" target="_blank" rel="noopener">Avisame cuando abra</a>`
+    : a.modelo === 'centro' ? `${a.url ? irBtn('Ver la demo') : ''}<a class="btn${a.url ? ' sec' : ''}" href="${esc(consulta)}" target="_blank" rel="noopener">Consultar por WhatsApp</a>` : irBtn(accion);
+  const pideCuenta = !S.user && a.url && !enObra(a) ? '<p class="una-vez">Entrás una sola vez y te sirve para todas las apps.</p>' : '';
+  const fotos = (a.fotos || []).map((f, i) => `<button type="button" class="foto" aria-label="Ampliar la pantalla ${i + 1} de ${esc(a.nombre)}"><img src="${esc(f)}" alt="" loading="lazy"></button>`).join('');
+  const edificio = CIUDAD ? `<a class="btn sec" href="${esc(CIUDAD)}#${esc(a.id)}" target="_blank" rel="noopener">Ver su edificio</a>` : '';
+  const html = `<div class="escenario"><span class="lampara" aria-hidden="true"></span><span class="haz" aria-hidden="true"></span>
+    <button class="cerrar" type="button" aria-label="Cerrar la ficha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    <div class="domino">${imgApp(a)}<span class="eje"></span><div><h2>${esc(a.nombre)}</h2><p>${esc(a.bajada)}</p></div></div></div>
+  <div class="ficha-cuerpo"><div class="prom" id="prom"></div>
+  <div class="precio"><div class="p">${enObra(a) ? 'En obra' : esc(a.precio)}</div>${prueba}
+    <div class="acciones">${botones}</div>${pideCuenta}
     ${a.aviso ? `<div class="aviso-ficha">${esc(a.aviso)}</div>` : ''}</div>
-  <h2 class="sec-t">Cómo se ve</h2><div class="fotos">${fotos}</div>
+  ${fotos ? `<h3 class="sec-t">Cómo se ve</h3><div class="fotos">${fotos}</div>` : ''}
   ${a.video ? `<video src="${esc(a.video)}" controls playsinline preload="metadata" style="margin-top:12px"></video>` : ''}
-  <h2 class="sec-t">De qué se trata</h2><p class="desc">${esc(a.descripcion)}</p>
+  <h3 class="sec-t">De qué se trata</h3><p class="desc">${esc(a.descripcion)}</p>
   ${(a.incluye || []).length ? `<ul class="incl">${a.incluye.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}
-  <h2 class="sec-t">Opiniones</h2><div id="ops"></div></div>${firma()}`;
+  <div class="acciones mas">${edificio}<button class="btn sec" id="comp" type="button">Compartir</button></div>
+  ${enObra(a) ? '' : '<h3 class="sec-t">Opiniones</h3><div id="ops"></div>'}</div>`;
+  const misma = !panelFicha.hidden && panelFicha.dataset.id === id;
+  conListaQuieta(() => {
+    panelFicha.innerHTML = html; panelFicha.dataset.id = id; panelFicha.setAttribute('aria-label', a.nombre);
+    panelFicha.hidden = velo.hidden = false; document.body.classList.add('con-ficha');
+  }, id);
+  marcar(id);
+  if (!misma) { panelFicha.scrollTop = 0; panelFicha.focus({preventScroll: true}); }
+  $('.cerrar', panelFicha).onclick = volver;
+  panelFicha.querySelectorAll('.foto').forEach((b) => b.onclick = () => { $('#grande img').src = $('img', b).src; $('#grande').showModal(); });
   $('#ir-login')?.addEventListener('click', entrar);
   $('#ir')?.addEventListener('click', () => {
     guardarBolsa(a.id); contar(a.id, 'descargas');
@@ -155,8 +181,11 @@ async function ficha(id) {
     const d = {title: `${a.nombre} en DOM Store`, text: `${a.nombre}: ${a.bajada}`, url: location.href};
     try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(d.url); aviso('Enlace copiado'); } } catch {}
   };
-  opiniones(a);
+  if (!enObra(a)) opiniones(a);
 }
+velo.onclick = volver;
+$('#grande').onclick = () => $('#grande').close();
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panelFicha.hidden && !$('#grande').open) volver(); });
 async function opiniones(a) {
   const box = $('#ops');
   if (!S.fb) { box.innerHTML = '<p class="desc">Muy pronto vas a poder calificar y comentar cada app.</p>'; return; }
@@ -164,6 +193,7 @@ async function opiniones(a) {
   let ops = [];
   try { ops = (await F.getDocs(F.query(F.collection(db, 'apps', a.id, 'opiniones'), F.orderBy('ts', 'desc'), F.limit(100)))).docs.map((d) => ({uid: d.id, ...d.data()})); } catch (e) { console.warn(e); }
   const prom = ops.length ? ops.reduce((s, o) => s + o.puntos, 0) / ops.length : 0;
+  if (panelFicha.dataset.id !== a.id) return; // mientras cargaba, tocaron otra
   $('#prom').innerHTML = ops.length ? `${pips(prom)} ${prom.toFixed(1).replace('.', ',')} · ${ops.length} ${ops.length === 1 ? 'opinión' : 'opiniones'}` : 'Todavía sin opiniones';
   const mia = S.user && ops.find((o) => o.uid === S.user.uid);
   let form;
@@ -274,7 +304,7 @@ async function panel() {
     ${estad}<div class="caja"><h2>Primeros 50 · ${regs.length} anotados</h2>${regs.length ? `<table><tr><th>N.º</th><th>Nombre</th><th>WhatsApp</th></tr>${regs.map((r) => `<tr><td>${r.numero}</td><td>${esc(r.nombre)}</td><td><a href="https://wa.me/${esc(r.whatsapp.replace(/\D/g, '').replace(/^0?/, '549'))}" target="_blank" rel="noopener">${esc(r.whatsapp)}</a></td></tr>`).join('')}</table>` : '<p>Todavía nadie.</p>'}</div>
     <h2 class="sec-t">Apps</h2>${S.apps.map(form).join('')}${form({})}`;
   $('#importar')?.addEventListener('click', async () => {
-    const lista = await (await fetch('/apps.json', {cache: 'no-cache'})).json();
+    const lista = await (await fetch('apps.json', {cache: 'no-cache'})).json();
     for (const a of lista) { const {id, ...d} = a; await F.setDoc(F.doc(db, 'apps', id), d); }
     aviso('Catálogo en la nube'); await cargarApps(); panel();
   });
@@ -293,24 +323,31 @@ async function panel() {
 }
 
 /* ---------- rutas ---------- */
-async function ruta() {
-  const h = location.hash.replace(/^#\/?/, '');
-  const [p, id] = h.split('/');
-  document.title = 'DOM Store · Almacén de apps hechas en Mendoza';
-  const sec = {'': 'inicio', app: 'fichas', fichas: 'fichas', buscar: 'buscar', 'mis-apps': 'mis', cuenta: 'cuenta', panel: 'cuenta'}[p] || 'inicio';
-  document.querySelectorAll('.nav a, .nav-pc a').forEach((a) => { const on = a.dataset.n === sec; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  window.scrollTo(0, 0);
-  if (p === 'app') await ficha(decodeURIComponent(id || ''));
-  else if (p === 'buscar') buscar();
+async function pintarVista(p) {
+  if (p === 'buscar') buscar();
   else if (p === 'fichas') todas();
   else if (p === 'mis-apps') misApps();
   else if (p === 'cuenta') await cuenta();
   else if (p === 'panel') await panel();
   else inicio();
-  if (p) main.focus({preventScroll: true});
-  window.scrollTo(0, 0); requestAnimationFrame(() => window.scrollTo(0, 0));
 }
-window.addEventListener('hashchange', ruta);
+async function ruta(rehacer = false) {
+  const [p, id] = location.hash.replace(/^#\/?/, '').split('/');
+  document.title = 'DOM Store · Almacén de apps hechas en Mendoza';
+  const esFicha = p === 'app', vista = esFicha ? (S.vista ?? '') : p;
+  const sec = {'': 'inicio', fichas: 'fichas', buscar: 'buscar', 'mis-apps': 'mis', cuenta: 'cuenta', panel: 'cuenta'}[vista] || 'inicio';
+  document.querySelectorAll('.nav a, .nav-pc a').forEach((a) => { const on = a.dataset.n === sec; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  // Abrir o cerrar una ficha no rehace la lista: queda donde estaba.
+  const habiaFicha = !panelFicha.hidden, cambia = S.vista !== vista;
+  if (cambia || rehacer === true || (!esFicha && !habiaFicha)) {
+    const y = window.scrollY; S.vista = vista; await pintarVista(vista);
+    const alto = cambia ? 0 : y;
+    if (cambia && vista && !esFicha) main.focus({preventScroll: true});
+    window.scrollTo(0, alto); requestAnimationFrame(() => window.scrollTo(0, alto));
+  }
+  if (esFicha) await ficha(decodeURIComponent(id || '')); else cerrarFicha();
+}
+window.addEventListener('hashchange', () => ruta());
 try { history.scrollRestoration = 'manual'; } catch {}
 
 (async () => {
@@ -324,7 +361,7 @@ try { history.scrollRestoration = 'manual'; } catch {}
     S.user = u; S.admin = !!(u && u.emailVerified && ADMINS.includes(u.email));
     luces(!!u);
     const p = location.hash.replace(/^#\/?/, '').split('/')[0];
-    if (['', 'cuenta', 'panel', 'app'].includes(p) && antes !== !!u) ruta();
+    if (['', 'cuenta', 'panel', 'app'].includes(p) && antes !== !!u) ruta(true);
   });
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

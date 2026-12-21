@@ -4,6 +4,7 @@
     "public": "public",
     "cleanUrls": true,
     "headers": [
+      { "source": "/@(catalogo.js|config.js|apps.json)", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] },
       { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
       { "source": "**/*.@(js|css|json|webmanifest)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }] },
       { "source": "**/*.@(png|jpg|webp|svg|mp4)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] }

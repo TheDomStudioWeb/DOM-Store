@@ -8,6 +8,8 @@ Almacén de apps hechas en Mendoza por The DOM Studio Web. PWA estática (HTML, 
 
 ## Estructura
 - `public/index.html`, `styles.css`, `app.js`: la tienda (rutas `#/`, `#/app/<id>`, `#/buscar`, `#/mis-apps`, `#/cuenta`, `#/panel`).
+- `public/catalogo.js`: catálogo único (nube + `apps.json`), compartido con la ciudad de la web oficial.
+- `public/img/capturas/`: pantallas reales de las apps, con datos de ejemplo.
 - `public/config.js`: datos de la app web de Firebase y cuentas admin.
 - `public/apps.json`: catálogo inicial. Si la nube está vacía (o sin configurar) se muestra este archivo.
 - `firestore.rules`: permisos (catálogo público, opiniones una por persona, contador de 50 que solo sube de a 1).

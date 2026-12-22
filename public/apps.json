@@ -483,6 +483,7 @@
   "nombre": "Launcher Noir",
   "bajada": "Tu pantalla de inicio, en negro y oro",
   "gondola": "apps",
+  "icono": "/img/apps/launcher.svg",
   "color": "#0A0A0A",
   "tipo": "apk",
   "url": "https://github.com/TheDomStudioWeb/DOM-Store/raw/descargas/LauncherNoir.apk",

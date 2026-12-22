@@ -499,7 +499,11 @@
    "Elegís qué widgets ver",
    "Teléfono y tablet, vertical u horizontal"
   ],
-  "fotos": [],
+  "fotos": [
+   "/img/capturas/launcher-1.webp",
+   "/img/capturas/launcher-2.webp",
+   "/img/capturas/launcher-3.webp"
+  ],
   "video": "",
   "aviso": "Para Android 8 o más nuevo. Se instala desde el archivo descargado: el teléfono te va a pedir permiso para instalarlo."
  },

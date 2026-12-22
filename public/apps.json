@@ -460,22 +460,23 @@
   "gondola": "apps",
   "icono": "/img/apps/calendario.svg",
   "tipo": "apk",
-  "url": "",
-  "modelo": "pronto",
-  "precio": "Próximamente",
+  "url": "https://github.com/TheDomStudioWeb/DOM-Store/raw/descargas/DomCalendario.apk",
+  "modelo": "mixto",
+  "precio": "Gratis + Pro a $4.900, pago único por teléfono",
   "orden": 7,
-  "descripcion": "Calendario con widget a pantalla completa para Android: vista de día, semana y mes con un toque, y varias cuentas de Gmail en el mismo teléfono.",
+  "descripcion": "Todas tus cuentas en un solo calendario, con vista de día, semana y mes. Con Pro sumás el widget que ocupa toda la pantalla de inicio.",
   "incluye": [
-   "Widget a pantalla completa",
    "Día, semana y mes",
-   "Varias cuentas de Gmail"
+   "Todas tus cuentas en un solo calendario",
+   "Con Pro: widget a pantalla completa"
   ],
   "visible": true,
   "fotos": [
    "/img/capturas/calendario-1.webp"
   ],
   "video": "",
-  "prueba": 0
+  "prueba": 0,
+  "aviso": "Para Android 8 o más nuevo. Se instala desde el archivo descargado: el teléfono te va a pedir permiso para instalarlo."
  },
  {
   "id": "launcher",

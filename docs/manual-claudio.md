@@ -16,7 +16,7 @@ El diseño combina una revista de apps con fichas de dominó y detalles de almac
 - **Menú**: en el celular, abajo (Hoy, Fichas, Buscar, Mi bolsa, Cuenta). En la PC, arriba al lado del nombre de la tienda.
 - **Apps**: Vital, Tablón, DOMino Galería (gratis), Cinta Digital, Arriba; en obra, DOMino Planos 3D, DOM Calendario y Launcher Noir.
 - **Herramientas**: DOMino Ganancias, DOMino Ganancias por Servicio, DOMino Vector, DOMino Escáner, DOMino Ruta, Ensayo de Voces (solo Android, separa dentro del teléfono en unos minutos por canción) y Bicisendas Mendoza.
-- **Centros de gestión**: DOMino Profesional, Veterinaria, Bienestar, Inmobiliaria, Hub Comercial (demo neutra: usuario «Andrea Gerencia», clave «demo»), DOMino Redes, Simulador de Inversión y, próximamente, Claudio. Tienen «Ver la demo» y «Consultar por WhatsApp».
+- **Centros de gestión**: DOMino Profesional, Veterinaria, Bienestar, Inmobiliaria, Hub Comercial (demo neutra: usuario «Andrea Gerencia», clave «demo»), DOMino Redes (demo con datos inventados; se instala en las cuentas del cliente), Simulador de Inversión y, próximamente, Claudio. Tienen «Ver la demo» y «Consultar por WhatsApp».
 - **Buscar** y **Mi bolsa** muestran los resultados también como fichas.
 
 ## Cómo cambiar la app del día y las de la semana

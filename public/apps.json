@@ -506,23 +506,28 @@
   "bajada": "Tus redes en piloto automático",
   "gondola": "centros",
   "icono": "/img/apps/redes.svg",
-  "url": "",
+  "url": "https://domino-redes-app.web.app/?demo",
   "modelo": "centro",
-  "precio": "Precio según tu negocio",
+  "precio": "$180.000 + $45.000 por mes",
   "orden": 6,
-  "descripcion": "Planificá, aprobá y publicá en Instagram, Facebook y LinkedIn desde un solo lugar, con recordatorios de lo que hay que grabar o publicar cada día.",
+  "descripcion": "Preparás las publicaciones de la semana, las aprobás y salen a su hora en Instagram, Facebook y LinkedIn. Lo que va a mano, como TikTok o los Estados de WhatsApp, te lo recuerda por Telegram. Se instala en tus propias cuentas: los datos y los permisos son tuyos. La instalación se paga una sola vez; el mes cubre el mantenimiento y las consultas.",
   "incluye": [
    "Calendario de publicaciones",
    "Aprobar antes de publicar",
-   "Publicación automática"
+   "Publicación automática o con un botón",
+   "Comentarios y métricas en el mismo lugar",
+   "Avisos por Telegram"
   ],
   "visible": true,
   "fotos": [
-   "/img/capturas/redes-1.webp"
+   "/img/capturas/redes-1.webp",
+   "/img/capturas/redes-2.webp",
+   "/img/capturas/redes-3.webp"
   ],
   "video": "",
   "prueba": 0,
-  "tipo": "web"
+  "tipo": "web",
+  "aviso": "La demo usa datos inventados y no publica nada."
  },
  {
   "id": "simulador",

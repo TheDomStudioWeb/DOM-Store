@@ -17,7 +17,8 @@
    "Rutinas por nivel para cada persona",
    "Desafíos en familia",
    "Pasos y actividad desde el reloj o el teléfono",
-   "Alimentación con opciones sin TACC, vegetariana y vegana"
+   "Alimentación con opciones sin TACC, vegetariana y vegana",
+   "DOMino Vida incluida con el plan pago"
   ],
   "fotos": [],
   "video": "",
@@ -26,6 +27,37 @@
   "hoyEtiqueta": "La app del día",
   "hoyTitulo": "Moverse en familia, sin excusas",
   "hoyTexto": "Cada uno con su plan, todos en el mismo desafío. Los datos de salud quedan privados."
+ },
+ {
+  "id": "vida",
+  "nombre": "DOMino Vida",
+  "bajada": "Organizá tu día, a tu ritmo",
+  "gondola": "apps",
+  "color": "#04130e",
+  "icono": "/img/apps/vida.svg",
+  "tipo": "web",
+  "url": "https://domino-vida.web.app",
+  "modelo": "pago",
+  "precio": "$4.900 por mes o $49.000 por año · Incluida con Vital",
+  "prueba": 30,
+  "orden": 2,
+  "visible": true,
+  "descripcion": "Tareas, hábitos, metas y energía en un solo lugar. Escribís o dictás «dentista el viernes a las 9:30» y queda anotado en su día. Marcás cómo venís de energía y te propone qué hacer hoy y qué puede esperar. Si ya tenés Vital con un plan pago, está incluida para vos y tu familia.",
+  "incluye": [
+   "Tareas escritas o dictadas como hablás",
+   "Hábitos con meta por semana: un mal día no te quita nada",
+   "Metas por pasos y ahorros, anotados a mano",
+   "Tablero del año y resumen del mes para compartir",
+   "Recordatorios en el teléfono",
+   "Funciona sin conexión"
+  ],
+  "fotos": [
+   "/img/capturas/vida-1.webp",
+   "/img/capturas/vida-2.webp",
+   "/img/capturas/vida-3.webp"
+  ],
+  "video": "",
+  "aviso": "Se instala desde el navegador en Android, iPhone y PC. Los recordatorios pueden llegar hasta 5 minutos tarde."
  },
  {
   "id": "tablon",
@@ -38,7 +70,7 @@
   "modelo": "mixto",
   "precio": "Gratis · Pro $4.900 por mes o $29.900 la temporada",
   "prueba": 0,
-  "orden": 2,
+  "orden": 3,
   "visible": true,
   "descripcion": "El fútbol argentino 2027 en un solo lugar: Liga Profesional, Primera Nacional y Federal A, con tablas, promedios y copas. Gratis para seguir todo; con Tablón Pro jugás el Fútbol de Fantasía de Primera.",
   "incluye": [
@@ -69,7 +101,7 @@
   "modelo": "gratis",
   "precio": "Gratis",
   "prueba": 0,
-  "orden": 3,
+  "orden": 4,
   "visible": true,
   "descripcion": "Indexa las fotos de tu teléfono para buscarlas por palabras, marcar las importantes y liberar espacio borrando las repetidas. Todo queda en tu teléfono.",
   "incluye": [
@@ -93,7 +125,7 @@
   "modelo": "gratis",
   "precio": "Gratis",
   "prueba": 0,
-  "orden": 4,
+  "orden": 5,
   "visible": true,
   "descripcion": "Medí el perímetro y los desniveles de un terreno caminando con el celular, y con Cinta Interior relevá ambientes con la cámara.",
   "incluye": [
@@ -118,7 +150,7 @@
   "modelo": "gratis",
   "precio": "Gratis",
   "prueba": 0,
-  "orden": 5,
+  "orden": 6,
   "visible": true,
   "descripcion": "El despertador que no se apaga hasta que te levantás: cada mañana te toca una misión al azar y la alarma sigue sonando hasta que la cumplís.",
   "incluye": [
@@ -440,7 +472,7 @@
   "url": "",
   "modelo": "pronto",
   "precio": "Próximamente",
-  "orden": 6,
+  "orden": 7,
   "descripcion": "Dibujá el plano de una vivienda en el celular y mirala en maqueta 3D, con recorrido animado por cada ambiente y cálculo de materiales de obra gruesa.",
   "incluye": [
    "Plano 2D con paredes curvas",
@@ -463,7 +495,7 @@
   "url": "https://github.com/TheDomStudioWeb/DOM-Store/raw/descargas/DomCalendario.apk",
   "modelo": "mixto",
   "precio": "Gratis + Pro a $4.900, pago único por teléfono",
-  "orden": 7,
+  "orden": 8,
   "descripcion": "Todas tus cuentas en un solo calendario, con vista de día, semana y mes. Con Pro sumás el widget que ocupa toda la pantalla de inicio.",
   "incluye": [
    "Día, semana y mes",
@@ -490,7 +522,7 @@
   "modelo": "gratis",
   "precio": "Gratis",
   "prueba": 0,
-  "orden": 8,
+  "orden": 9,
   "visible": true,
   "descripcion": "Pantalla de inicio para Android con estilo noir: la pantalla queda limpia hasta que tocás el índice de letras, y suma widgets de reloj, clima, calendario y música. El clima sale de la ubicación aproximada del teléfono. Funciona en teléfonos y tablets.",
   "incluye": [

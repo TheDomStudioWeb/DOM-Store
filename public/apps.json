@@ -540,6 +540,36 @@
   "aviso": "Para Android 8 o más nuevo. Se instala desde el archivo descargado: el teléfono te va a pedir permiso para instalarlo."
  },
  {
+  "id": "ciudad",
+  "nombre": "Ciudad de Aplicaciones",
+  "bajada": "Tu pantalla de inicio, hecha ciudad",
+  "gondola": "apps",
+  "color": "#06182C",
+  "icono": "/img/apps/ciudad.svg",
+  "tipo": "apk",
+  "url": "",
+  "modelo": "pronto",
+  "precio": "Próximamente",
+  "prueba": 0,
+  "orden": 10,
+  "visible": true,
+  "descripcion": "Pantalla de inicio en 3D para teléfonos Android de gama alta. Cada app es un edificio y los barrios se arman solos: Comunicación, Banca, Entretenimiento. Tocás un edificio, la cámara baja, cruza la puerta y la app se abre.",
+  "incluye": [
+   "Una ciudad en 3D con tus propias apps",
+   "Cuatro temas: Azul, Ámbar, Cobre y Oblea",
+   "Pantallas de reloj, clima, música, calendario y mensajes",
+   "Pantalla exterior en teléfonos plegables",
+   "Tus widgets de siempre, adentro de la ciudad"
+  ],
+  "fotos": [
+   "/img/capturas/ciudad-1.webp",
+   "/img/capturas/ciudad-2.webp",
+   "/img/capturas/ciudad-3.webp"
+  ],
+  "video": "",
+  "aviso": "Para teléfonos de gama alta con Android 11 o más nuevo."
+ },
+ {
   "id": "redes",
   "nombre": "DOMino Redes",
   "bajada": "Tus redes en piloto automático",

@@ -76,7 +76,7 @@ function inicio() {
   const gratis = S.apps.filter((a) => a.gondola === 'herramientas' && a.modelo === 'gratis').slice(0, 5);
   const fecha = new Date().toLocaleDateString('es-AR', {weekday: 'long', day: 'numeric', month: 'long'});
   const visual = hoy && (hoy.fotos || []).length ? `<img class="pantalla" src="${esc(hoy.fotos[0])}" alt="Pantalla de ${esc(hoy.nombre)}">` : (hoy?.icono ? `<img class="gigante" src="${esc(hoy.icono)}" alt="">` : '');
-  const pizarra = q === 0 ? '' : `<div class="pizarra"><div class="n">${q ?? CUPO_REGISTRO}</div><div><b>${q == null ? 'Los primeros 50' : 'Lugares para los primeros 50'}</b><span>Registrate y tenés las apps pagas 3 meses gratis.</span></div><a class="btn chico" href="#/cuenta">Anotarme</a></div>`;
+  const pizarra = q === 0 ? '' : `<div class="pizarra"><div class="n">${q ?? CUPO_REGISTRO}</div><div><b>${q == null ? 'Los primeros 50' : 'Lugares para los primeros 50'}</b><span>Registrate y tenés las apps con abono 3 meses gratis.</span></div><a class="btn chico" href="#/cuenta">Anotarme</a></div>`;
   main.innerHTML = `<p class="fecha">${esc(fecha)}</p><h1 class="titulo">Hoy</h1>
     ${S.user ? '' : `<button class="prender" id="prender" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#E8C766" stroke-width="1.8" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span><b>Prendé la luz:</b> entrá con tu cuenta de Google para descargar, calificar y anotarte.</span></button>`}
     <div class="hoy">
@@ -232,7 +232,7 @@ async function entrar() {
 async function cuenta() {
   if (!S.fb) { main.innerHTML = `<div class="caja entra"><h2>Cuenta</h2><p>Muy pronto vas a poder entrar con tu cuenta de Google, calificar apps y anotarte entre los primeros 50.</p></div>${firma()}`; return; }
   if (!S.user) {
-    main.innerHTML = `<div class="caja entra"><h2>Entrá al almacén</h2><p>Con tu cuenta de Google podés calificar las apps y anotarte entre los primeros 50: las apps pagas te quedan 3 meses gratis.</p><button class="btn" id="login" style="margin-top:14px">Entrar con Google</button></div>${firma()}`;
+    main.innerHTML = `<div class="caja entra"><h2>Entrá al almacén</h2><p>Con tu cuenta de Google podés calificar las apps y anotarte entre los primeros 50: las apps con abono te quedan 3 meses gratis.</p><button class="btn" id="login" style="margin-top:14px">Entrar con Google</button></div>${firma()}`;
     $('#login').onclick = entrar; return;
   }
   const {F, db, A, auth} = S.fb;
@@ -241,9 +241,9 @@ async function cuenta() {
   await leerCupo();
   const q = quedan();
   let bloque;
-  if (reg) bloque = `<div class="ticket50"><div class="n">N.º ${reg.numero}</div><div><b>Estás entre los primeros 50.</b><br>Tus apps pagas quedan 3 meses gratis. Te escribimos por WhatsApp para activarlas.</div></div>`;
+  if (reg) bloque = `<div class="ticket50"><div class="n">N.º ${reg.numero}</div><div><b>Estás entre los primeros 50.</b><br>Tus apps con abono quedan 3 meses gratis. Te escribimos por WhatsApp para activarlas.</div></div>`;
   else if (q === 0) bloque = '<div class="caja"><h2>Cupo completo</h2><p>Ya se anotaron los primeros 50. Igual tenés 30 días de prueba gratis en cada app paga.</p></div>';
-  else bloque = `<div class="caja"><h2>Los primeros 50</h2><p>Quedan <b>${q ?? '—'}</b> lugares. Dejanos tus datos y las apps pagas te quedan 3 meses gratis.</p>
+  else bloque = `<div class="caja"><h2>Los primeros 50</h2><p>Quedan <b>${q ?? '—'}</b> lugares. Dejanos tus datos y las apps con abono te quedan 3 meses gratis.</p>
     <label for="nom">Nombre y apellido</label><input class="campo" id="nom" autocomplete="name" value="${esc(S.user.displayName || '')}">
     <label for="wsp">WhatsApp</label><input class="campo" id="wsp" type="tel" inputmode="tel" autocomplete="tel" placeholder="261 555 1234">
     <button class="btn" id="anotar" style="margin-top:14px;width:100%">Anotarme</button></div>`;

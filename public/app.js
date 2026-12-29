@@ -139,7 +139,7 @@ async function ficha(id) {
   // Para descargar o abrir hay que entrar con la cuenta: así queda registro de quién se lleva cada app.
   const irBtn = (txt) => S.user ? `<a class="btn" id="ir" href="${esc(a.url)}" target="_blank" rel="noopener">${txt}</a>`
     : `<button class="btn" id="ir-login" type="button">Entrá con Google para ${a.tipo === 'apk' ? 'descargar' : a.modelo === 'centro' ? 'ver la demo' : 'abrirla'}</button>`;
-  const prueba = a.modelo === 'pago' ? `<div class="prueba"><b>${a.prueba || 30} días de prueba sin cargo.</b> Después, si te sirve, seguís con el abono.</div>`
+  const prueba = a.modelo === 'pago' ? `<div class="prueba"><b>${a.prueba || 30} días de prueba sin cargo.</b> ${/pago único/.test(a.precio) ? 'Después, si te sirve, la pagás una sola vez.' : 'Después, si te sirve, seguís con el abono.'}</div>`
     : a.modelo === 'mixto' ? '<div class="prueba"><b>Gratis para usar.</b> Las funciones Pro se pagan aparte.</div>'
     : a.modelo === 'centro' ? `<div class="prueba"><b>Se arma a medida de tu negocio.</b> ${a.url ? 'Mirá la demo y escribinos' : 'Escribinos'} para contarte cómo quedaría con tus datos.</div>` : '';
   const consulta = wsp(`Hola Daniel, vi ${a.nombre} en DOM Store y quiero consultar.`);

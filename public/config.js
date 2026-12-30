@@ -8,8 +8,6 @@ export const firebaseConfig = {
   messagingSenderId: "622203184864",
   appId: "1:622203184864:web:afb01d085d25b6a6e49285"
 };
-// Cuentas que pueden entrar al panel (tienen que coincidir con firestore.rules).
-export const ADMINS = ["solocorel5@gmail.com"];
 export const CUPO_REGISTRO = 50;
 // Dirección de la ciudad (web oficial): cada ficha enlaza a su edificio con #<id>. Vacía, no se muestra «Ver su edificio».
 export const CIUDAD = 'https://thedomstudioweb.github.io/';

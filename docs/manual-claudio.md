@@ -29,7 +29,7 @@ En el Panel, en cada app: «App del día: Sí» (queda una sola; las demás se a
 Cualquiera puede mirar la tienda y las fichas, pero para abrir, descargar o ver la demo de una app hay que entrar con la cuenta de Google. Así Daniel sabe quién se lleva cada app.
 
 ## Visitas
-La tienda cuenta las visitas (una por persona cada vez que abre la tienda o una ficha) y las descargas de cada app. Daniel las ve en el Panel, junto con la lista de las últimas descargas: quién, qué app y cuándo.
+La tienda cuenta las visitas (una por persona cada vez que abre la tienda o una ficha) y las descargas de cada app, hasta 500 por día en cada contador para que nadie los infle sin límite. Daniel las ve en el Panel, junto con la lista de las últimas descargas: quién, qué app y cuándo.
 
 ## Los primeros 50
 Quien se anota recibe un número (del 1 al 50) y las apps pagas le quedan 3 meses gratis. El contador de la pizarra del inicio baja solo. Daniel ve la lista en el Panel con el WhatsApp de cada uno para escribirles. La activación de los 3 meses todavía es manual, hasta que esté la etapa de cobros.
@@ -38,7 +38,7 @@ Quien se anota recibe un número (del 1 al 50) y las apps pagas le quedan 3 mese
 Cada persona califica de 1 a 5 estrellas y puede dejar un comentario corto. Una opinión por persona y por app (si vuelve a calificar, se actualiza). No se cargan opiniones inventadas.
 
 ## Panel del dueño («Trastienda»)
-Solo entra Daniel con su cuenta solocorel5@gmail.com (la misma de Firebase y GitHub); la cuenta de The DOM entra como un cliente más. Permite:
+Solo entra Daniel con su cuenta personal, la que está cargada en la colección `duenos` de Firestore (para sumar a alguien: Consola de Firebase → Firestore → `duenos` → Agregar documento, con el mail como ID). La cuenta de The DOM entra como un cliente más. Permite:
 - Pasar el catálogo inicial a la nube (una vez).
 - Editar cada app: nombre, bajada, emoji o ícono, color, dirección, precio, días de prueba, orden, góndola, modelo (gratis, paga, gratis+Pro, próximamente), tipo (web o APK), visible, descripción, qué incluye, fotos y video.
 - Sumar apps nuevas con «App nueva».

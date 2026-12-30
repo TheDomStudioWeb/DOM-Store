@@ -445,7 +445,7 @@
   "gondola": "centros",
   "icono": "/img/apps/hub.svg",
   "tipo": "web",
-  "url": "https://thedomstudioweb.github.io/hub-comercial-demo/",
+  "url": "https://hub-comercial-neutro.web.app/",
   "modelo": "centro",
   "precio": "Precio según tu negocio",
   "orden": 5,
@@ -461,7 +461,7 @@
   ],
   "video": "",
   "prueba": 0,
-  "aviso": "Para entrar a la demo: usuario «Andrea Gerencia» y clave «demo»."
+  "aviso": "Se entra sin clave: tocá «Entrar a la demo» y elegí desde qué puesto mirarla. Todo es inventado y se borra cada noche."
  },
  {
   "id": "planos",

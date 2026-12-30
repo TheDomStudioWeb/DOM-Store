@@ -1,4 +1,4 @@
-import {firebaseConfig, ADMINS, CUPO_REGISTRO, CIUDAD} from './config.js';
+import {firebaseConfig, CUPO_REGISTRO, CIUDAD} from './config.js';
 import {leerCatalogo} from './catalogo.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -43,7 +43,21 @@ const fichaApp = (a, {chica = false, bajada = false} = {}) => `<a class="ficha${
 const cadena = (n) => `<div class="cadena" aria-hidden="true">${Array.from({length: n}, (_, i) => `<i style="animation-delay:${(i * 0.09).toFixed(2)}s"></i>`).join('')}</div>`;
 const pips = (p) => { const r = Math.round(p); return `<span class="pips" aria-label="${p.toFixed(1).replace('.', ',')} de 5">${[1, 2, 3, 4, 5].map((n) => `<i class="${n <= r ? 'on' : ''}"></i>`).join('')}</span>`; };
 const firma = () => `<div class="firma">Hecho en Mendoza<br>Desarrollado por <a href="https://thedomstudioweb.github.io/" target="_blank" rel="noopener">The DOM Studio Web</a> · <a href="${WA}" target="_blank" rel="noopener">WhatsApp 261-3431216</a> · <a href="mailto:thedomstudioweb@gmail.com">thedomstudioweb@gmail.com</a></div>`;
-const contar = (id, campo) => { if (!S.fb) return; const {F, db} = S.fb; F.setDoc(F.doc(db, 'estadisticas', id), {[campo]: F.increment(1)}, {merge: true}).catch(() => {}); };
+// Suma una visita o descarga. Las reglas aceptan de a una y hasta 500 por día en cada contador.
+const contar = (id, campo) => {
+  if (!S.fb) return;
+  const {F, db} = S.fb, ref = F.doc(db, 'estadisticas', id), dia = Math.floor(Date.now() / 864e5);
+  F.runTransaction(db, async (t) => {
+    const d = (await t.get(ref)).data() || {}, hoy = d.dia === dia ? d.hoy : 0;
+    if (hoy < 500) t.set(ref, {[campo]: (d[campo] || 0) + 1, dia, hoy: hoy + 1}, {merge: true});
+  }).catch(() => {});
+};
+// El dueño tiene un documento con su mail en `duenos`, que se crea desde la consola de Firebase.
+async function esDueno(u) {
+  if (!u?.emailVerified || !u.email) return false;
+  const {F, db} = S.fb;
+  try { return (await F.getDoc(F.doc(db, 'duenos', u.email))).exists(); } catch { return false; }
+}
 const unaVez = (k) => { try { if (sessionStorage.getItem(k)) return false; sessionStorage.setItem(k, '1'); } catch {} return true; };
 const quedan = () => S.cupo == null ? null : Math.max(0, CUPO_REGISTRO - S.cupo);
 
@@ -356,10 +370,12 @@ try { history.scrollRestoration = 'manual'; } catch {}
   await leerCupo();
   if (unaVez('v-tienda')) contar('tienda', 'vistas');
   ruta();
-  if (S.fb) S.fb.A.onAuthStateChanged(S.fb.auth, (u) => {
+  if (S.fb) S.fb.A.onAuthStateChanged(S.fb.auth, async (u) => {
     const antes = !!S.user;
-    S.user = u; S.admin = !!(u && u.emailVerified && ADMINS.includes(u.email));
-    luces(!!u);
+    S.user = u; S.admin = false; luces(!!u);
+    const dueno = await esDueno(u);
+    if (S.user !== u) return; // mientras preguntaba, salió o cambió de cuenta
+    S.admin = dueno;
     const p = location.hash.replace(/^#\/?/, '').split('/')[0];
     if (['', 'cuenta', 'panel', 'app'].includes(p) && antes !== !!u) ruta(true);
   });

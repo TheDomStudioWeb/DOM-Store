@@ -4,7 +4,13 @@ service cloud.firestore {
     function logueado() { return request.auth != null; }
     function admin() {
       return logueado() && request.auth.token.email_verified == true
-        && request.auth.token.email in ['solocorel5@gmail.com'];
+        && exists(/databases/$(database)/documents/duenos/$(request.auth.token.email));
+    }
+
+    // Quién es dueño: un documento por persona, con su mail como nombre. Se crea a mano en la consola
+    // de Firebase; desde la web nadie lo escribe y cada uno solo puede preguntar por el suyo.
+    match /duenos/{email} {
+      allow get: if logueado() && request.auth.token.email_verified == true && request.auth.token.email == email;
     }
 
     // Catálogo: lo ve cualquiera, lo edita solo el dueño.
@@ -37,16 +43,30 @@ service cloud.firestore {
         && existsAfter(/databases/$(database)/documents/registros/$(request.auth.uid)));
     }
 
-    // Contadores de visitas y descargas: cualquiera suma de a 1, nadie resta ni pone números a mano.
-    function sumaUno(f) {
-      return !(f in request.resource.data)
-        || (resource != null && f in resource.data && request.resource.data[f] == resource.data[f])
-        || request.resource.data[f] == ((resource == null || !(f in resource.data)) ? 0 : resource.data[f]) + 1;
+    // Contadores de visitas y descargas: solo de apps que existen, de a 1, y con tope por día.
+    // `dia` es el día (UTC) y `hoy` cuántas veces se sumó ese día. Una app que esté solo en apps.json va en esta lista.
+    function appConocida(id) {
+      return id in ['tienda', 'agenda-excel', 'arriba', 'bici', 'bienestar', 'calendario', 'cinta', 'ciudad', 'claudio',
+          'correo', 'ensayo', 'escaner', 'galeria', 'ganancias', 'gestoria', 'hub', 'inmobiliaria', 'launcher', 'padrinos',
+          'planos', 'profesional', 'redes', 'ruta', 'servicios', 'simulador', 'tablon', 'vector', 'veterinaria', 'vida', 'vital']
+        || exists(/databases/$(database)/documents/apps/$(id));
+    }
+    function sumaUna(antes, d) {
+      let v = antes.get('vistas', 0);
+      let b = antes.get('descargas', 0);
+      let dia = int(request.time.toMillis() / 86400000);
+      return d.keys().hasOnly(['vistas', 'descargas', 'dia', 'hoy'])
+        && ((d.get('vistas', 0) == v + 1 && d.get('descargas', 0) == b) || (d.get('vistas', 0) == v && d.get('descargas', 0) == b + 1))
+        && d.get('vistas', 0) is int && d.get('descargas', 0) is int && d.dia is int && d.hoy is int
+        && d.dia == dia
+        && d.hoy == (antes.get('dia', 0) == dia ? antes.get('hoy', 0) : 0) + 1
+        && d.hoy <= 500;
     }
     match /estadisticas/{id} {
-      allow read: if true;
-      allow create, update: if request.resource.data.keys().hasOnly(['vistas', 'descargas']) && sumaUno('vistas') && sumaUno('descargas');
-      allow delete: if admin();
+      allow get: if true;
+      allow list, delete: if admin();
+      allow create: if sumaUna({}, request.resource.data) && appConocida(id);
+      allow update: if sumaUna(resource.data, request.resource.data) && appConocida(id);
     }
 
     // Quién abrió o descargó cada app (solo lo ve el dueño).

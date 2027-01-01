@@ -15,12 +15,19 @@
   "descripcion": "Vital acompaña a toda la familia a moverse, ejercitarse y cuidarse. Cada uno sigue su propio plan según su estado y su rutina, y entre familiares solo se comparte la actividad: los datos de salud quedan privados.",
   "incluye": [
    "Rutinas por nivel para cada persona",
+   "Mapa del cuerpo, de frente y de espaldas, con lo que ya descansó cada músculo",
+   "Ejercicios principales con una figura 3D que muestra el movimiento",
    "Desafíos en familia",
    "Pasos y actividad desde el reloj o el teléfono",
    "Alimentación con opciones sin TACC, vegetariana y vegana",
    "DOMino Vida incluida con el plan pago"
   ],
-  "fotos": [],
+  "fotos": [
+   "/img/capturas/vital-hoy.webp",
+   "/img/capturas/vital-cuerpo.webp",
+   "/img/capturas/vital-ejercicio.webp",
+   "/img/capturas/vital-mes.webp"
+  ],
   "video": "",
   "icono": "/img/apps/vital.svg",
   "hoy": true,
@@ -45,6 +52,7 @@
   "descripcion": "Tareas, hábitos, metas y energía en un solo lugar. Escribís o dictás «dentista el viernes a las 9:30» y queda anotado en su día. Marcás cómo venís de energía y te propone qué hacer hoy y qué puede esperar. Si ya tenés Vital con un plan pago, está incluida para vos y tu familia.",
   "incluye": [
    "Tareas escritas o dictadas como hablás",
+   "Tus horas libres del día, a la vista",
    "Hábitos con meta por semana: un mal día no te quita nada",
    "Metas por pasos y ahorros, anotados a mano",
    "Tablero del año y resumen del mes para compartir",
@@ -52,9 +60,10 @@
    "Funciona sin conexión"
   ],
   "fotos": [
-   "/img/capturas/vida-1.webp",
-   "/img/capturas/vida-2.webp",
-   "/img/capturas/vida-3.webp"
+   "/img/capturas/vida-hoy.webp",
+   "/img/capturas/vida-linea.webp",
+   "/img/capturas/vida-metas.webp",
+   "/img/capturas/vida-tablero.webp"
   ],
   "video": "",
   "aviso": "Se instala desde el navegador en Android, iPhone y PC. Los recordatorios pueden llegar hasta 5 minutos tarde."
